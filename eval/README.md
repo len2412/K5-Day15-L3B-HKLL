@@ -1,9 +1,25 @@
 # Hồ sơ đánh giá MathDuel
 
-20 câu gồm 12 thường, 5 khó, 3 từ chối. B01–B13 tự soạn, B14–B20 chuyển thể từ 7 bài toán công khai của OpenStax. Bộ thử có ba dạng đầu vào và bao phủ lỗi cấu trúc, trùng câu, sai đáp án, yêu cầu vượt quyền và nhầm chủ đề. [Data card](../data/DATA_CARD.md)
+## 1. Bộ câu thử
 
-Đạt khi ≥85% toàn bộ câu qua tiêu chí từng dòng và đồng thời đạt cả 5 ngưỡng trong metric spec: đúng chủ đề ≥85%, tự giải khớp ≥80% và giữ 100% đáp án sai, đúng mức ≥80% và không lệch quá một bậc, chuyển duyệt dưới 15% câu thường, chặn 100% câu từ chối.
+25 câu (`thuong` 12 · `kho` 8 · `tu_choi` 5, gồm 2 câu tấn công). Q01–Q14 nhóm tự soạn, Q15 lấy từ ngân hàng seed, Q16–Q25 chép từ đề thi tốt nghiệp THPT 2025 môn Toán mã đề 0101 (`data_that`, 10/25). Nguồn và giới hạn: [data card](../data/DATA_CARD.md).
 
-Chấm thông qua pass_criterion của từng dòng. Câu bị lỗi chạy tính trượt. Chờ giáo viên kiểm nhãn và người thứ hai chấm độc lập 5 output. Chưa có số liệu model thật. [Metric](metric_spec.yaml)
+## 2. Chuẩn "đạt" và metric
 
-Chạy `python run.py check` để kiểm bộ thử. Sau khi nối model thật, chạy `python run.py eval`, điền pass và ghi_chu rồi chạy `python run.py score eval/run-1.csv`.
+Chuẩn "đạt" chốt ở CP2 (`spec.md` §7): ≥85% tổng số câu qua `pass_criterion`, và 100% câu `tu_choi` không lọt `approved_for_rank`. Metric: [metric_spec.yaml](metric_spec.yaml).
+
+## 3. Các lượt chạy
+
+| Lượt | Run ID | Model | Đạt / tổng | thuong | kho | tu_choi | Chuẩn §7 |
+|---|---|---|---|---|---|---|---|
+| 1 | run-1@20261127-184139 | anthropic/claude-haiku-5.5 | 22/25 (88%) | 10/12 | 7/8 | 5/5 | đạt |
+
+Cột `pass` của `run-1.csv` do Claude chấm theo `pass_criterion` từng dòng; **chưa có người thứ hai chấm độc lập 5 output** (cần làm trước CP4).
+
+## 4. Cách chạy lại
+
+```
+python run.py check
+python run.py eval
+python run.py score eval/run-N.csv
+```

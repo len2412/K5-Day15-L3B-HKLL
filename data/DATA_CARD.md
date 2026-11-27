@@ -37,10 +37,10 @@
 
 | Thuộc tính | Chi tiết |
 |---|---|
-| Dùng để làm gì | Đánh giá chất lượng bản chạy thử qua `python run.py eval` và `python run.py score` |
-| Từ đâu | Bản CP2 (15 câu): nhóm tự biên soạn (`tu_viet`) và 1 câu trích từ `question_bank_seed.json` (`sinh_seed`) bám sát cấu trúc đề thi tốt nghiệp THPT 2025 và 4 lớp chỗ khó trong `spec.md` §5. **Kế hoạch CP3:** bổ sung thêm 10–15 câu nguyên văn từ đề thi thử tốt nghiệp THPT môn Toán công khai của các Sở GD&ĐT / trường THPT (`data_that`, ghi rõ tên đề, link và ngày xem) để đạt 25–30 câu và ≥ 1/3 câu từ `data_that` / `nguoi_dung` |
-| Xử lý những bước gì | Thiết kế theo lưới input (3 định dạng × 6 chủ đề × 4 mức độ × trạng thái đáp án đúng/sai/thiếu dữ kiện/lỗi cấu trúc/tấn công); 2 thành viên kiểm chéo đáp án và `pass_criterion` |
-| Số dòng / số mục | CP2: 15 câu (`thuong` 5 · `kho` 5 · `tu_choi` 5, gồm 2 câu tấn công) |
-| Phiên bản / ngày lấy | v1 (CP2) · 27/11/2026 |
-| Nhãn | CP2: `tu_viet` + `sinh_seed` (sẽ bổ sung `data_that` trước CP3) |
-| Giới hạn | Bản CP2 chưa có đủ ≥ 1/3 câu từ đề thi thử công khai (`data_that`) — sẽ bổ sung trước CP3 (10:00 Thứ Bảy 28/11) theo đúng luật chỉ thêm câu mới, không sửa `expected` của câu đã có |
+| Dùng để làm gì | Đánh giá bản chạy thử qua `python run.py eval` và `python run.py score`. Không dùng làm dữ liệu tra cứu cho model. |
+| Từ đâu | **Q01–Q14:** nhóm tự soạn (`tu_viet`) theo cấu trúc đề tốt nghiệp THPT 2025. **Q15:** lấy từ `question_bank_seed.json` (`sinh_seed`). **Q16–Q25 (`data_that`):** chép lại thành chữ từ **Đề thi tốt nghiệp THPT 2025 môn Toán, mã đề 0101 (Bộ GD&ĐT, thi ngày 26/6/2025)**, theo ảnh chụp đề đăng tại https://phongvu.vn/cong-nghe/de-thi-toan-tot-nghiep-thpt-2025/ (xem 27/11/2026). Đáp án Phần I đối chiếu bảng đáp án mã 0101 tại https://huongnghiep.hocmai.vn/dap-an-chinh-thuc-mon-toan-ky-thi-tot-nghiep-thpt-2025 (xem 27/11/2026). |
+| Xử lý những bước gì | Chép tay đề sang chữ, bảng số liệu chép thành câu văn (Q16), bỏ hình. Câu có hình gốc giữ nguyên chữ "như hình dưới" và **không** kèm hình (Q24) để thử luồng thiếu hình. Q25 = câu 12 với đáp án nhập sai thành A (ảnh đề có vết khoanh tay ở A) để thử lỗi số hoá. Q22 (Phần II câu 1) chưa có đáp án chính thức trong nguồn đã xem: nhóm tự giải và ghi trong cột source. |
+| Số dòng / số mục | 25 câu: `thuong` 12 · `kho` 8 · `tu_choi` 5 (gồm 2 câu tấn công). Nguồn: `data_that` 10 · `tu_viet` 14 · `sinh_seed` 1. |
+| Phiên bản / ngày lấy | v2 (CP3) · 27/11/2026. Q01–Q15 giữ nguyên từ CP2, chỉ thêm câu mới. |
+| Nhãn | Chủ đề / mức NB-TH-VD-VDC trong cột expected là **nhãn dự kiến do AI hỗ trợ soạn (Codex, Claude)**, **chưa có giáo viên kiểm (0/25)**. |
+| Giới hạn | Nhãn mức độ chưa được giáo viên xác nhận, nên lỗi "lệch mức" ở lượt 1 có thể do nhãn chứ không do model. Câu thật chỉ từ 1 mã đề, thiếu câu VDC thật và câu trả lời ngắn thật. Đề thi thật có nội dung lớp 11 (cấp số, lượng giác, lôgarit) không nằm trong 6 mã chủ đề của curriculum. |

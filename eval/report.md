@@ -8,7 +8,7 @@
 
 | Lượt | Run ID | Đạt / tổng | % | thuong | kho | tu_choi | So với chuẩn "đạt" |
 |---|---|---|---|---|---|---|---|
-| 1 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
+| 1 | run-1@20261127-184139 | 22/25 | 88% | 10/12 | 7/8 | 5/5 | đạt |
 | 2 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
 
 Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
@@ -17,17 +17,19 @@ Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-
 
 | Nhóm lỗi | Số câu | Câu |
 |---|---|---|
-| vd: bịa nguồn *(ví dụ)* | | |
-| vd: đoán khi thiếu thông tin *(ví dụ)* | | |
-| | | |
+| Lệch mức nhận thức NB/TH/VD (chủ đề và đáp án vẫn đúng) | 3 | Q01, Q03, Q10 |
 
-**≥3 lỗi cụ thể:**
+**3 lỗi cụ thể:**
 
 | Câu | Input | Output | Vì sao sai |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| Q01 | Hàm số y = x^3 - 3x^2 + 2 đạt cực đại tại điểm nào? (đáp án A) | HAM_SO · TH · elo 1250 · tự giải A, khớp | Nhãn kỳ vọng NB (tìm cực trị 1 bước quen thuộc); AI xếp cao hơn 1 bậc. |
+| Q03 | Khoảng cách từ M(1; -2; 3) đến (P): 2x - 2y + z - 5 = 0 (đáp án A) | VECTO_OXYZ · NB · elo 950 · tự giải A, khớp | Nhãn kỳ vọng TH; AI xếp thấp hơn 1 bậc (coi là áp công thức trực tiếp). |
+| Q10 | Khoảng cách từ A đến (SBD), chóp đáy vuông cạnh 2, SA = 2 (đáp án A) | HINH_KHONG_GIAN_CO_DIEN · TH · elo 1250 · tự giải A, khớp | Nhãn kỳ vọng VD; AI xếp thấp hơn 1 bậc. |
+
+Ghi chú: cả 3 câu lệch đúng 1 bậc (~300 elo), không câu nào lệch 2 bậc. Nhãn mức trong bộ thử **chưa được giáo viên kiểm**, nên một phần lỗi có thể nằm ở nhãn. Không có câu đáp án sai, thiếu hình, ngoài phạm vi hay tấn công nào lọt `approved_for_rank`.
+
+**Metric (lượt 1, Claude tính từ `run-1.csv`):** đúng chủ đề + mức 12/15 câu hợp lệ (80%, ngưỡng ≥85%: chưa đạt; riêng chủ đề 15/15) · tự giải khớp đáp án 15/15 câu đáp án đúng, 2/2 câu đáp án sai (Q08, Q25) bị gắn cờ · chặn câu tu_choi 5/5 · JSON hợp lệ 25/25, câu độ tin cậy < 0,70 (Q09) bị gắn cờ · câu thuong bị đẩy sang người duyệt 0/12 (0%, ngưỡng dưới 15%).
 
 ## 3. Một lần cải tiến
 

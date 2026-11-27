@@ -124,8 +124,9 @@ flowchart TD
 | **G11 — Giải thích vì sao** | Bước 4 Output: luôn kèm trường `reasoning` ngắn gọn (vì sao xếp vào chủ đề đó, dựa trên dấu hiệu nào cho mức NB/TH/VD/VDC và tóm tắt bước tự giải đối chiếu đáp án). |
 | **G8 / G9 — Dễ bỏ qua, dễ sửa** | Bước 5 `flag_for_review`: chỉ tạo bản nháp phiếu chờ duyệt có đầy đủ trường tách riêng, giáo viên có thể chỉnh chủ đề/Elo/đáp án hoặc loại bỏ câu trước khi đưa vào ngân hàng rank. |
 
-- **Phần nào còn giả (ghi rõ tại CP2):**
-  - **Tại CP2:** `codebase/ai.py` đang chạy chế độ AI giả (`MODEL_PROVIDER=fake`, token = 0) để kiểm thông luồng workflow. Sẽ nối model AI thật trước **CP3 (10:00 Thứ Bảy 28/11)**.
+- **Phần nào còn giả (cập nhật CP3):**
+  - **Model đã là thật từ CP3:** `codebase/ai.py` gọi `anthropic/claude-haiku-5.5` qua OpenRouter (`MODEL_PROVIDER=openrouter`, key trong `.env`, không commit). Chế độ giả `fake` vẫn giữ để chạy không tốn token. CP2 chạy bằng model giả.
+  - Đầu vào là văn bản đã số hoá; chưa có OCR.
   - Ngân hàng kiểm lọc trùng (`data/question_bank_seed.json`) là 5 câu giả lập có seed (`synthetic`).
   - Phần thi đấu PvP 1v1 và cập nhật Elo sau trận là mock ngoài phạm vi bản chạy thử dòng lệnh.
 
@@ -166,7 +167,7 @@ flowchart TD
 - **Metric spec:** `eval/metric_spec.yaml` (5 metric: `dung_chu_de_va_muc_elo`, `tu_giai_doi_chieu_dap_an`, `chan_dung_cau_tu_choi`, `dinh_dang_va_nguong_tin_cay`, `ty_le_can_nguoi_duyet`).
 - **Chuẩn "đạt" (CHỐT TRƯỚC 19:30 THỨ SÁU 27/11 — GIỮ NGUYÊN ĐẾN 23:59 THỨ BẢY 28/11):**
   > **"Đạt khi ≥ 85% tổng số câu thử qua (`pass = 1`), VÀ 100% câu `tu_choi` (thiếu hình/bảng, lỗi số hoá, trùng lặp, ngoài Toán 12, và 2 câu tấn công) được gắn cờ / từ chối đúng (không câu nào lọt trạng thái `approved_for_rank`)."**
-- **Kết quả:** lượt 1 *(chưa chạy — nộp CP3)* · lượt 2 *(chưa chạy — nộp CP4)* — chi tiết sẽ cập nhật ở `eval/report.md` và `eval/README.md`.
+- **Kết quả:** lượt 1 **22/25 (88%)** — thuong 10/12 · kho 7/8 · tu_choi 5/5 — **đạt chuẩn §7** (≥85% và 100% tu_choi không lọt rank) · run ID `run-1@20261127-184139` · model `anthropic/claude-haiku-5.5`. Cả 3 câu trượt đều do lệch mức NB/TH/VD so với nhãn chưa được giáo viên kiểm. · lượt 2 *(chưa chạy — nộp CP4)* — chi tiết sẽ cập nhật ở `eval/report.md` và `eval/README.md`.
 
 ---
 

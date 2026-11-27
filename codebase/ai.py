@@ -48,8 +48,46 @@ def call_model(system: str, user: str) -> dict:
     if MODEL_PROVIDER == "fake":
         return {"text": "[MathDuel CP2: model giả]", "model": "fake", "tokens_in": 0, "tokens_out": 0}
 
-    # NHÓM VIẾT: gọi model thật ở đây (theo MODEL_PROVIDER, MODEL_NAME, API_KEY) rồi trả đúng 4 khoá.
-    # Ví dụ chép được cho từng nhà cung cấp: docs/connect-model.md mục 2.
+    if MODEL_PROVIDER == "openrouter":
+        r = call_openrouter(system, user)
+        return {"text": r["text"], "model": MODEL_NAME, "tokens_in": int(r["tokens_in"]), "tokens_out": int(r["tokens_out"])}
     raise NotImplementedError(
         "chưa viết phần gọi model thật cho MODEL_PROVIDER=%s trong codebase/ai.py — xem docs/connect-model.md"
         % MODEL_PROVIDER)
+
+
+URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
+
+
+def post_json(url, headers, body, timeout=90):
+    """Gửi POST JSON, trả JSON phản hồi (thư viện chuẩn urllib). Không in key."""
+    import json
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
+                                 headers=dict({"Content-Type": "application/json"}, **headers))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+
+
+def call_openrouter(system, user):
+    """OpenRouter (API định dạng OpenAI). Token lấy từ trường usage của phản hồi, không ước lượng."""
+    if not API_KEY:
+        raise RuntimeError("thiếu API_KEY trong .env")
+    messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+    import time
+    for attempt in range(3):  # lỗi mạng tạm thời (timeout, mất kết nối): thử lại tối đa 3 lần
+        try:
+            data = post_json(URL_OPENROUTER, {"Authorization": "Bearer " + API_KEY},
+                             {"model": MODEL_NAME, "messages": messages, "temperature": 0}, timeout=150)
+            break
+        except (OSError, ConnectionError) as e:
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+    u = data["usage"]
+    return {"text": data["choices"][0]["message"]["content"] or "",
+            "tokens_in": u["prompt_tokens"], "tokens_out": u["completion_tokens"]}
