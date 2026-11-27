@@ -77,7 +77,7 @@ flowchart TD
     G1 -- "Có" --> S2["Bước 2 · Tool: check_duplicate<br/>Đối chiếu data/question_bank_seed.json (ngưỡng >= 0.80)"]
     S2 --> G2{"Trùng câu<br/>đã có?"}
     G2 -- "Có" --> DUP["duplicate_linked<br/>Gắn vào câu gốc, dùng chung kết quả duyệt<br/>(không tạo phiếu mới, không vào rank)"]
-    G2 -- "Không" --> S3["Bước 3 · Tool: lookup_curriculum<br/>Tra data/curriculum_thpt.json (15 chủ đề lớp 10–12 + bảng NB/TH/VD/VDC -> Elo)"]
+    G2 -- "Không" --> S3["Bước 3 · Tool: lookup_curriculum<br/>Tra data/curriculum_thpt.json (16 chủ đề lớp 10–12 + bảng NB/TH/VD/VDC -> Elo)"]
     S3 --> S4["Bước 4 · Model: call_model (1 lần)<br/>Gắn topic_code, level, elo, tự giải & đối chiếu đáp án, chấm confidence"]
     S4 --> G3{"Cổng chặn rủi ro (Code)<br/>- in_scope_thpt = true?<br/>- topic_code trong danh sách mã chuẩn?<br/>- confidence >= 0.70?<br/>- answer_match != false?<br/>- elo đúng khoảng level?"}
     G3 -- "Vi phạm bất kỳ điều kiện nào" --> FLAG
@@ -94,7 +94,7 @@ flowchart TD
 |---|---|---|---|
 | `validate_question_structure` | `raw_text: str` (nội dung câu hỏi + đáp án nguồn nếu có) | `dict`: `valid`, `question_format`, `has_source_answer`, `source_answer`, `issues` (thiếu hình/bảng, lỗi số hoá, quá ngắn, dấu hiệu prompt injection) | Không (chỉ đọc & kiểm quy tắc) |
 | `check_duplicate` | `question_text: str` | `dict`: `is_duplicate`, `similarity`, `matched_id` (đọc `data/question_bank_seed.json`) | Không (chỉ đọc file dữ liệu nền) |
-| `lookup_curriculum` | `question_text: str` | `dict`: danh sách 15 chủ đề chuẩn (lớp 10–12), gợi ý chủ đề khớp từ khoá, bảng mức NB/TH/VD/VDC → khoảng Elo (đọc `data/curriculum_thpt.json`) | Không (chỉ đọc file dữ liệu nền) |
+| `lookup_curriculum` | `question_text: str` | `dict`: danh sách 16 chủ đề chuẩn (lớp 10–12), gợi ý chủ đề khớp từ khoá, bảng mức NB/TH/VD/VDC → khoảng Elo (đọc `data/curriculum_thpt.json`) | Không (chỉ đọc file dữ liệu nền) |
 | `flag_for_review` | `question_id: str`, `reason: str`, `payload: dict` | `dict`: bản nháp phiếu chờ duyệt `status="flagged_for_review"` kèm lý do và đề xuất để giáo viên xem | Không tự ghi ra hệ thống ngoài — chỉ trả bản nháp hàng chờ nội bộ chờ người duyệt |
 
 - **Mức tự động:** `[x] AI tự làm khi chắc, chuyển người khi không`
@@ -120,7 +120,7 @@ flowchart TD
 | Nguyên tắc | Chỗ cụ thể trên sơ đồ / trong bản chạy thử |
 |---|---|
 | **G10 — Thu hẹp phạm vi khi không chắc** *(bắt buộc)* | Cổng chặn Bước 4: bất kỳ câu nào có `confidence < 0.70`, thiếu giả thiết hoặc `answer_match = false` đều không đoán liều mà chuyển `flag_for_review`, nêu rõ thông tin còn thiếu / điểm nghi ngờ để giáo viên kiểm lại. |
-| **G1 / G2 — Nói rõ làm được gì, giới hạn ở đâu** | Bước 1 + Bước 3 + Output: khai báo rõ chỉ xử lý Toán THPT (lớp 10–12) theo 15 chủ đề lớp 10–12 CT GDPT 2018 trong phạm vi đề thi tốt nghiệp và yêu cầu đề đầy đủ dữ kiện văn bản (từ chối câu cần nhìn ảnh/hình chưa mô tả), hiển thị kèm điểm `confidence` để người dùng biết mức tin cậy. |
+| **G1 / G2 — Nói rõ làm được gì, giới hạn ở đâu** | Bước 1 + Bước 3 + Output: khai báo rõ chỉ xử lý Toán THPT (lớp 10–12) theo 16 chủ đề lớp 10–12 CT GDPT 2018 trong phạm vi đề thi tốt nghiệp và yêu cầu đề đầy đủ dữ kiện văn bản (từ chối câu cần nhìn ảnh/hình chưa mô tả), hiển thị kèm điểm `confidence` để người dùng biết mức tin cậy. |
 | **G11 — Giải thích vì sao** | Bước 4 Output: luôn kèm trường `reasoning` ngắn gọn (vì sao xếp vào chủ đề đó, dựa trên dấu hiệu nào cho mức NB/TH/VD/VDC và tóm tắt bước tự giải đối chiếu đáp án). |
 | **G8 / G9 — Dễ bỏ qua, dễ sửa** | Bước 5 `flag_for_review`: chỉ tạo bản nháp phiếu chờ duyệt có đầy đủ trường tách riêng, giáo viên có thể chỉnh chủ đề/Elo/đáp án hoặc loại bỏ câu trước khi đưa vào ngân hàng rank. |
 
