@@ -11,10 +11,10 @@
 
 | STT | Họ và tên | Mã học viên | Vai trò | Phần việc chính |
 |---|---|---|---|---|
-| 1 | Nguyễn Văn Lên | 2A202604007 | Đội trưởng | ____ |
-| 2 | Cao Phạm Tân Khải | 2A202603883 | Thành viên |   |
-| 3 | Lê Thị Ly | 2A202603989 | Thành viên | ____ |
-| 4 | Hoàng Ngọc Hiệu | 2A202603976 | Thành viên | ____ |
+| 1 | Nguyễn Văn Lên | 2A202604007 | Đội trưởng | Phỏng vấn, khảo sát, bằng chứng pain |
+| 2 | Cao Phạm Tân Khải | 2A202603883 | Thành viên | Dữ liệu Toán 12, Data Card, bộ câu thử |
+| 3 | Lê Thị Ly | 2A202603989 | Thành viên | Workflow, codebase, model thật |
+| 4 | Hoàng Ngọc Hiệu | 2A202603976 | Thành viên | Mô phỏng chi phí, slide, demo |
 
 **Quy tắc điền**
 - **Lớp:** `L3A` hoặc `L3B`. **Track:** một chữ `A` (EdTech), `B` (Y tế), `C` (Du lịch), `D` (Thương mại điện tử), `E` (Tài chính) hoặc `F` (Làn khác). **Link repo:** link GitHub công khai của nhóm.

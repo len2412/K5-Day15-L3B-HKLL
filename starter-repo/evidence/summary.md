@@ -7,9 +7,9 @@
 
 | Nguồn | Đạt ngưỡng? | File |
 |---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | `evidence/data-mining.md` |
-| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/interviews/P1.md`… |
-| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/survey/` |
+| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ Chưa bắt đầu tại CP2 | `evidence/data-mining.md` |
+| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ Đang chuẩn bị | `evidence/interviews/P1.md`… |
+| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ Đang chuẩn bị | `evidence/survey/` |
 
 ## 2. Số chính
 
@@ -45,4 +45,7 @@ Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** �
 
 | Vai | Giờ hẹn | Đã xong? |
 |---|---|---|
-| | | |
+| Học sinh lớp 12 — phỏng vấn P1 | Chưa xác nhận giờ cụ thể; dự kiến hoàn tất trước CP3 10:00 Thứ Bảy 28/11 | Chưa |
+| Học sinh lớp 12 — phỏng vấn P2 | Chưa xác nhận giờ cụ thể; dự kiến hoàn tất trước CP3 10:00 Thứ Bảy 28/11 | Chưa |
+| Học sinh lớp 12 — phỏng vấn P3 | Chưa xác nhận giờ cụ thể; dự kiến hoàn tất trước CP3 10:00 Thứ Bảy 28/11 | Chưa |
+| Học sinh lớp 12 — khảo sát Google Form | Gửi form trong buổi tối 27/11; chốt số trước CP3 10:00 Thứ Bảy 28/11 | Chưa gửi |
