@@ -4,16 +4,17 @@
 > Giữ nguyên tên file `TEAMS.md` ở thư mục gốc repo, giữ nguyên các dòng `- Tên nhóm:` … và tiêu đề cột của bảng. Chỉ thay chỗ `____`.
 > Kiểm bằng `python run.py check`: phần "Kiểm TEAMS.md" không báo gì là đúng format.
 
-- Tên nhóm: ____
-- Lớp: ____
-- Track: ____
-- Link repo: ____
+- Tên nhóm: HKLL
+- Lớp: L3B
+- Track: F
+- Link repo: https://github.com/len2412/K5-Day15-L3B-HKLL
 
 | STT | Họ và tên | Mã học viên | Vai trò | Phần việc chính |
 |---|---|---|---|---|
-| 1 | ____ | ____ | Đội trưởng | ____ |
-| 2 | ____ | ____ | Thành viên | ____ |
-| 3 | ____ | ____ | Thành viên | ____ |
+| 1 | [CẦN SỬA] Tên thành viên 1 | CANSUA1 | Đội trưởng | Phỏng vấn + khảo sát |
+| 2 | [CẦN SỬA] Tên thành viên 2 | CANSUA2 | Thành viên | Số hoá đề + bộ câu thử |
+| 3 | [CẦN SỬA] Tên thành viên 3 | CANSUA3 | Thành viên | Khung app + nối model |
+| 4 | [CẦN SỬA] Tên thành viên 4 | CANSUA4 | Thành viên | Chi phí + slide |
 
 **Quy tắc điền**
 - **Lớp:** `L3A` hoặc `L3B`. **Track:** một chữ `A` (EdTech), `B` (Y tế), `C` (Du lịch), `D` (Thương mại điện tử), `E` (Tài chính) hoặc `F` (Làn khác). **Link repo:** link GitHub công khai của nhóm.
