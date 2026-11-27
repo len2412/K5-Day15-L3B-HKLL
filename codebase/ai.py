@@ -73,16 +73,34 @@ def post_json(url, headers, body, timeout=90):
         raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
 
 
-def call_openrouter(system, user):
-    """OpenRouter (API định dạng OpenAI). Token lấy từ trường usage của phản hồi, không ước lượng."""
+@model_call
+def call_model_parts(system: str, parts: list) -> dict:
+    """Gọi model với nội dung nhiều phần (chữ + ảnh + file PDF) — dùng cho bước tách đề ở web.
+    parts: danh sách content part theo định dạng OpenAI/OpenRouter
+      {"type": "text", "text": ...} · {"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}
+      {"type": "file", "file": {"filename": "de.pdf", "file_data": "data:application/pdf;base64,..."}}
+    Trả đúng 4 khoá như call_model."""
+    if MODEL_PROVIDER == "fake":
+        return {"text": "[MathDuel: model giả — không tách được đề]", "model": "fake", "tokens_in": 0, "tokens_out": 0}
+    if MODEL_PROVIDER != "openrouter":
+        raise NotImplementedError("tách đề PDF/DOCX hiện chỉ nối OpenRouter (MODEL_PROVIDER=openrouter)")
+    r = call_openrouter(system, parts, timeout=300)
+    return {"text": r["text"], "model": MODEL_NAME, "tokens_in": int(r["tokens_in"]), "tokens_out": int(r["tokens_out"])}
+
+
+def call_openrouter(system, user, timeout=150):
+    """OpenRouter (API định dạng OpenAI). user: chuỗi hoặc danh sách content part.
+    Token lấy từ trường usage của phản hồi, không ước lượng."""
     if not API_KEY:
         raise RuntimeError("thiếu API_KEY trong .env")
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+    body = {"model": MODEL_NAME, "messages": messages, "temperature": 0}
+    if isinstance(user, list) and any(p.get("type") == "file" for p in user):
+        body["plugins"] = [{"id": "file-parser", "pdf": {"engine": "native"}}]  # model tự đọc PDF (cả hình)
     import time
     for attempt in range(3):  # lỗi mạng tạm thời (timeout, mất kết nối): thử lại tối đa 3 lần
         try:
-            data = post_json(URL_OPENROUTER, {"Authorization": "Bearer " + API_KEY},
-                             {"model": MODEL_NAME, "messages": messages, "temperature": 0}, timeout=150)
+            data = post_json(URL_OPENROUTER, {"Authorization": "Bearer " + API_KEY}, body, timeout=timeout)
             break
         except (OSError, ConnectionError) as e:
             if attempt == 2:

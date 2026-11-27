@@ -5,15 +5,15 @@
 
 ---
 
-## Dataset 1 · Khung chương trình Toán 12 & thang Elo (`data/curriculum_toan12.json`)
+## Dataset 1 · Khung chủ đề Toán THPT lớp 10–12 & thang Elo (`data/curriculum_thpt.json`)
 
 | Thuộc tính | Chi tiết |
 |---|---|
 | Dùng để làm gì | Nguồn sự thật (ground truth taxonomy) cho công cụ `lookup_curriculum` và cổng kiểm duyệt trong `codebase/agent.py` |
 | Từ đâu | Tổng hợp từ Chương trình GDPT 2018 môn Toán lớp 12 và Cấu trúc định dạng đề thi tốt nghiệp THPT từ năm 2025 (Quyết định 764/QĐ-BGDĐT của Bộ GD&ĐT) |
-| Xử lý những bước gì | Chuẩn hoá 6 mã chủ đề (`HAM_SO`, `VECTO_OXYZ`, `THONG_KE`, `NGUYEN_HAM_TICH_PHAN`, `XAC_SUAT`, `HINH_KHONG_GIAN_CO_DIEN`), danh sách từ khoá nhận diện, 3 định dạng câu hỏi (`trac_nghiem`, `dung_sai`, `tra_loi_ngan`), và bảng ánh xạ 4 mức nhận thức NB/TH/VD/VDC sang khoảng Elo khởi điểm (`800–1100`, `1100–1400`, `1400–1700`, `1700–2000`) |
-| Số dòng / số mục | 6 chủ đề · 4 mức độ · 3 định dạng câu · ngưỡng độ tin cậy `0.70` |
-| Phiên bản / ngày lấy | `CT-GDPT-2018-Toan12-v1` · ngày dựng 27/11/2026 |
+| Xử lý những bước gì | v2 (27/11 19:20): mở rộng từ 6 mã Toán 12 lên 15 mã Toán THPT lớp 10–12 vì đề thi tốt nghiệp có cả nội dung lớp 10, 11 (thêm `LUONG_GIAC`, `DAY_SO_CAP_SO`, `MU_LOGARIT`, `GIOI_HAN_LIEN_TUC`, `HAM_SO_BAC_HAI_BPT`, `TO_HOP`, `HINH_HOC_OXY`, `VECTO_HE_THUC_LUONG`, `MENH_DE_TAP_HOP`). v1 chuẩn hoá 6 mã chủ đề (`HAM_SO`, `VECTO_OXYZ`, `THONG_KE`, `NGUYEN_HAM_TICH_PHAN`, `XAC_SUAT`, `HINH_KHONG_GIAN_CO_DIEN`), danh sách từ khoá nhận diện, 3 định dạng câu hỏi (`trac_nghiem`, `dung_sai`, `tra_loi_ngan`), và bảng ánh xạ 4 mức nhận thức NB/TH/VD/VDC sang khoảng Elo khởi điểm (`800–1100`, `1100–1400`, `1400–1700`, `1700–2000`) |
+| Số dòng / số mục | 15 chủ đề (6 lớp 12 + 4 lớp 11 + 5 lớp 10; mỗi chủ đề ghi `grades`) · 4 mức độ · 3 định dạng câu · ngưỡng độ tin cậy `0.70` |
+| Phiên bản / ngày lấy | `CT-GDPT-2018-Toan-THPT-v2` · ngày dựng 27/11/2026 (v1 chỉ Toán 12) |
 | Nhãn | thật (chuẩn hoá từ khung chương trình công khai) |
 | Giới hạn | Chủ đề `HINH_KHONG_GIAN_CO_DIEN` có thể giao thoa với `VECTO_OXYZ` khi bài toán giải được bằng tọa độ hoá; bảng ánh xạ NB/TH/VD/VDC → Elo là quy ước thiết kế của nhóm (sẽ tự hiệu chỉnh khi có trận thật) |
 
@@ -43,4 +43,4 @@
 | Số dòng / số mục | 25 câu: `thuong` 12 · `kho` 8 · `tu_choi` 5 (gồm 2 câu tấn công). Nguồn: `data_that` 10 · `tu_viet` 14 · `sinh_seed` 1. |
 | Phiên bản / ngày lấy | v2 (CP3) · 27/11/2026. Q01–Q15 giữ nguyên từ CP2, chỉ thêm câu mới. |
 | Nhãn | Chủ đề / mức NB-TH-VD-VDC trong cột expected là **nhãn dự kiến do AI hỗ trợ soạn (Codex, Claude)**, **chưa có giáo viên kiểm (0/25)**. |
-| Giới hạn | Nhãn mức độ chưa được giáo viên xác nhận, nên lỗi "lệch mức" ở lượt 1 có thể do nhãn chứ không do model. Câu thật chỉ từ 1 mã đề, thiếu câu VDC thật và câu trả lời ngắn thật. Đề thi thật có nội dung lớp 11 (cấp số, lượng giác, lôgarit) không nằm trong 6 mã chủ đề của curriculum. |
+| Giới hạn | Nhãn mức độ chưa được giáo viên xác nhận, nên lỗi "lệch mức" ở lượt 1 có thể do nhãn chứ không do model. Câu thật chỉ từ 1 mã đề, thiếu câu VDC thật và câu trả lời ngắn thật. Từ v2 các nội dung lớp 10, 11 đã có mã chủ đề; danh sách 15 mã do nhóm tự chia, chưa đối chiếu ma trận đề chính thức. |

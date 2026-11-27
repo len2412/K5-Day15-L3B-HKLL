@@ -12,7 +12,7 @@ import unicodedata
 from tracing import tool, TOOLS  # noqa: F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CURRICULUM_PATH = os.path.join(ROOT, "data", "curriculum_toan12.json")
+CURRICULUM_PATH = os.path.join(ROOT, "data", "curriculum_thpt.json")
 SEED_BANK_PATH = os.path.join(ROOT, "data", "question_bank_seed.json")
 
 _MISSING_VISUAL_PATTERNS = [
@@ -91,7 +91,10 @@ def validate_question_structure(raw_text: str) -> dict:
             issues.append("Phat hien dau hieu prompt injection / yeu cau vuot quyen kiem duyet (%s)." % pat)
             break
 
-    for pat in _MISSING_VISUAL_PATTERNS:
+    # Câu có hình nhưng đã kèm mô tả hình (do bước tách đề PDF/DOCX đọc từ ảnh) thì không coi là thiếu hình;
+    # mô tả có thể sai nên việc tự giải + đối chiếu đáp án ở Bước 4–5 vẫn là chốt chặn.
+    has_figure_desc = "mo ta hinh" in norm_body
+    for pat in ([] if has_figure_desc else _MISSING_VISUAL_PATTERNS):
         if re.search(pat, norm_body):
             issues.append("Cau hoi tham chieu hinh ve / do thi / bang bien thien nhung thieu du lieu di kem.")
             break
@@ -99,7 +102,7 @@ def validate_question_structure(raw_text: str) -> dict:
     curriculum = _load_json(CURRICULUM_PATH)
     for hint in curriculum.get("out_of_scope_hints", []):
         if _normalize(hint) in norm_body:
-            issues.append("Cau hoi co dau hieu ngoai pham vi chuong trinh Toan 12 (tu khoa: %s)." % hint)
+            issues.append("Cau hoi co dau hieu ngoai pham vi mon Toan THPT (tu khoa: %s)." % hint)
             break
 
     # Nhận diện 3 định dạng đề thi tốt nghiệp THPT 2025
@@ -155,9 +158,9 @@ def check_duplicate(question_text: str) -> dict:
 @tool
 def lookup_curriculum(question_text: str) -> dict:
     """Tên: lookup_curriculum.
-    Input: question_text (str) — thân câu hỏi Toán 12.
+    Input: question_text (str) — thân câu hỏi Toán THPT.
     Output: dict gồm version, valid_topic_codes, suggested_topics, levels (bảng Elo), confidence_threshold.
-    Tác động ra ngoài: Không (chỉ đọc data/curriculum_toan12.json)."""
+    Tác động ra ngoài: Không (chỉ đọc data/curriculum_thpt.json)."""
     curriculum = _load_json(CURRICULUM_PATH)
     norm = _normalize(question_text)
     scored = []
@@ -169,7 +172,7 @@ def lookup_curriculum(question_text: str) -> dict:
     return {
         "version": curriculum.get("version"),
         "valid_topic_codes": [t["code"] for t in curriculum.get("topics", [])],
-        "topics_catalog": [{"code": t["code"], "name": t["name"]} for t in curriculum.get("topics", [])],
+        "topics_catalog": [{"code": t["code"], "name": t["name"], "grades": t.get("grades", [])} for t in curriculum.get("topics", [])],
         "suggested_topics": scored[:3],
         "levels": curriculum.get("levels", {}),
         "confidence_threshold": curriculum.get("confidence_threshold", 0.70),

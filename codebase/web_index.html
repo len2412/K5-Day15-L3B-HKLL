@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathDuel · Kiểm duyệt đề</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1c2330; --muted: #667085; --line: #e4e7ec;
+    --ok: #0f7b4b; --ok-bg: #e7f6ee; --warn: #9a5b00; --warn-bg: #fff4e0;
+    --dup: #3b5bb5; --dup-bg: #eaf0ff; --err: #b42318; --err-bg: #fdecea; --accent: #2b59c3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 22px 28px 8px; max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); }
+  main { max-width: 1080px; margin: 0 auto; padding: 12px 28px 60px; }
+  #drop { border: 2px dashed #b8c2d6; border-radius: 14px; background: var(--card); padding: 34px; text-align: center; cursor: pointer; transition: .15s; }
+  #drop.over { border-color: var(--accent); background: #eef3ff; }
+  #drop strong { font-size: 17px; }
+  #drop small { display: block; color: var(--muted); margin-top: 6px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  details.manual { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  details.manual textarea { width: 100%; min-height: 70px; font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-top: 8px; }
+  #status { margin: 18px 0 10px; color: var(--muted); min-height: 22px; }
+  #summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; min-width: 120px; }
+  .stat b { font-size: 22px; display: block; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .card-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .num { font-weight: 700; }
+  .badge { font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+  .b-ok { color: var(--ok); background: var(--ok-bg); }
+  .b-warn { color: var(--warn); background: var(--warn-bg); }
+  .b-dup { color: var(--dup); background: var(--dup-bg); }
+  .b-err { color: var(--err); background: var(--err-bg); }
+  .b-wait { color: var(--muted); background: #eef0f3; }
+  .b-fig { color: #6941c6; background: #f4ebff; }
+  .q { margin: 8px 0 6px; white-space: pre-wrap; }
+  .figs { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .figs img { max-width: 360px; max-height: 260px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 16px; margin-top: 8px; }
+  .k { color: var(--muted); font-size: 12.5px; }
+  .v { font-weight: 600; }
+  .bar { height: 6px; background: #eef0f3; border-radius: 4px; margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .reason { margin-top: 10px; padding: 8px 10px; border-radius: 8px; font-size: 14px; }
+  .reason.warn { background: var(--warn-bg); color: #6b4200; }
+  .reason.ok { background: var(--ok-bg); color: #0b5a37; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #c7cfdd; border-top-color: var(--accent); border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>MathDuel · Kiểm duyệt đề Toán THPT</h1>
+  <p>Kéo thả một đề PDF / Word có đáp án. AI tách từng câu, gắn chủ đề + mức + Elo khởi điểm, tự giải lại để đối chiếu đáp án. Câu không chắc được giữ lại chờ giáo viên duyệt.</p>
+</header>
+<main>
+  <div id="drop" tabindex="0">
+    <strong>Kéo thả file đề vào đây</strong>
+    <small>hoặc bấm để chọn file · nhận .pdf, .docx (có thể có hình) · tối đa 15 MB</small>
+    <input id="file" type="file" accept=".pdf,.docx" hidden>
+  </div>
+  <div class="row">
+    <span class="muted">Chưa có đề? Thử đề mẫu tự soạn:</span>
+    <button data-demo="de-mau.pdf">de-mau.pdf</button>
+    <button data-demo="de-mau.docx">de-mau.docx</button>
+  </div>
+  <details class="manual">
+    <summary>Hoặc dán 1 câu hỏi dạng chữ</summary>
+    <textarea id="line" placeholder="Họ nguyên hàm của hàm số f(x) = x^2 là: A. (1/3)x^3 + C  B. 2x^3 + C  C. 3x^3 + C  D. (1/2)x^3 + C | Đáp án nguồn: A"></textarea>
+    <div class="row"><button class="primary" id="checkLine">Kiểm duyệt câu này</button></div>
+  </details>
+
+  <div id="status"></div>
+  <div class="row" id="exportRow" hidden><a id="exportLink" href="#"><button class="primary">Tải ngân hàng câu (ngan-hang-cau.json)</button></a><span class="muted">gồm chữ, phương án, đáp án, hình đã cắt, chủ đề, mức, Elo, trạng thái duyệt</span></div>
+  <div id="summary"></div>
+  <div id="cards"></div>
+</main>
+
+<script>
+const TOPICS = {
+  HAM_SO: "Đạo hàm & ứng dụng (khảo sát hàm số)", VECTO_OXYZ: "Vectơ & toạ độ Oxyz", THONG_KE: "Thống kê",
+  NGUYEN_HAM_TICH_PHAN: "Nguyên hàm – Tích phân", XAC_SUAT: "Xác suất", HINH_KHONG_GIAN_CO_DIEN: "Hình học không gian",
+  LUONG_GIAC: "Lượng giác (lớp 11)", DAY_SO_CAP_SO: "Dãy số – Cấp số (lớp 11)", MU_LOGARIT: "Mũ – Lôgarit (lớp 11)",
+  GIOI_HAN_LIEN_TUC: "Giới hạn – Liên tục (lớp 11)", HAM_SO_BAC_HAI_BPT: "Hàm số bậc hai – BPT (lớp 10)",
+  TO_HOP: "Tổ hợp (lớp 10)", HINH_HOC_OXY: "Toạ độ Oxy (lớp 10)", VECTO_HE_THUC_LUONG: "Vectơ – Hệ thức lượng (lớp 10)",
+  MENH_DE_TAP_HOP: "Mệnh đề – Tập hợp (lớp 10)",
+  BPT_BAC_NHAT_HAI_AN: "BPT bậc nhất hai ẩn / Quy hoạch tuyến tính (lớp 10)"
+};
+const LEVEL = { NB: "Nhận biết", TH: "Thông hiểu", VD: "Vận dụng", VDC: "Vận dụng cao" };
+const PART = { trac_nghiem: "Trắc nghiệm", dung_sai: "Đúng/Sai", tra_loi_ngan: "Trả lời ngắn" };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let timer = null;
+let currentJob = null;
+
+function badge(r) {
+  if (!r) return '<span class="badge b-wait"><span class="spin"></span>AI đang kiểm…</span>';
+  if (r.status === "approved_for_rank") return '<span class="badge b-ok">Vào ngân hàng xếp hạng</span>';
+  if (r.status === "duplicate_linked") return '<span class="badge b-dup">Trùng câu đã có</span>';
+  if (r.status === "error") return '<span class="badge b-err">Lỗi khi gọi AI</span>';
+  return '<span class="badge b-warn">Chờ giáo viên duyệt</span>';
+}
+
+function splitLine(line) {
+  const i = line.lastIndexOf("| Đáp án nguồn:");
+  return i < 0 ? [line, ""] : [line.slice(0, i).trim(), line.slice(i + 15).trim()];
+}
+
+function card(q) {
+  const r = q.result;
+  const [body, key] = splitLine(q.line);
+  let html = `<div class="card"><div class="card-head"><span class="num">Câu ${esc(q.so_cau || "")}</span>${badge(r)}`;
+  if (q.phan) html += `<span class="muted">${esc(PART[q.phan] || q.phan)}</span>`;
+  if (q.co_hinh) html += '<span class="badge b-fig">Có hình · AI mô tả hình</span>';
+  html += `</div><div class="q">${esc(body.replace(/ \[Mô tả hình \(AI đọc từ đề\):[^\]]*\]/, ""))}</div>`;
+  if (q.so_hinh && currentJob) html += '<div class="figs">' + Array.from({ length: q.so_hinh }, (_, k) =>
+    `<img alt="Hình câu ${esc(q.so_cau)}" src="/api/jobs/${currentJob}/fig/${q.idx}/${k}.png">`).join("") + "</div>";
+  if (r && r.status !== "error") {
+    const conf = typeof r.confidence === "number" ? r.confidence : null;
+    html += '<div class="grid">';
+    html += `<div><div class="k">Chủ đề</div><div class="v">${esc(TOPICS[r.topic_code] || r.topic_code || "—")}</div></div>`;
+    html += `<div><div class="k">Mức · Elo khởi điểm</div><div class="v">${r.level ? esc(LEVEL[r.level] || r.level) + " · " + esc(r.elo ?? "—") : "—"}</div></div>`;
+    html += `<div><div class="k">Đáp án nguồn</div><div class="v">${esc(key || r.source_answer || "(không có)")}</div></div>`;
+    const match = r.answer_match === true ? " ✓ khớp" : r.answer_match === false ? " ✗ lệch" : "";
+    html += `<div><div class="k">AI tự giải</div><div class="v">${esc(String(r.ai_answer ?? "—").slice(0, 90))}${match}</div></div>`;
+    if (conf !== null) html += `<div><div class="k">Độ tin cậy ${conf.toFixed(2)} (ngưỡng 0,70)</div><div class="bar"><i style="width:${Math.round(conf * 100)}%"></i></div></div>`;
+    html += "</div>";
+    if (r.status === "approved_for_rank") html += `<div class="reason ok">${esc(r.reasoning || r.next_action || "")}</div>`;
+    else html += `<div class="reason warn"><b>Lý do:</b> ${esc(r.flag_reason || "")}${r.linked_to ? " · gắn vào câu gốc " + esc(r.linked_to) : ""}</div>`;
+  } else if (r && r.status === "error") {
+    html += `<div class="reason warn">${esc(r.flag_reason)}</div>`;
+  }
+  html += `<details><summary class="muted">Dòng đã số hoá gửi vào luồng kiểm duyệt</summary><div class="muted" style="margin-top:6px">${esc(q.line)}</div></details></div>`;
+  return html;
+}
+
+function render(job) {
+  const qs = job.questions || [];
+  const done = qs.filter((q) => q.result);
+  const cnt = (s) => done.filter((q) => q.result.status === s).length;
+  const flagged = done.length - cnt("approved_for_rank") - cnt("duplicate_linked");
+  if (job.state === "extracting") $("#status").innerHTML = `<span class="spin"></span>AI đang đọc và tách đề <b>${esc(job.filename)}</b>… (thường 10–30 giây)`;
+  else if (job.state === "checking") $("#status").innerHTML = `<span class="spin"></span>Đã tách ${qs.length} câu · đang kiểm duyệt ${done.length}/${qs.length}`;
+  else if (job.state === "done") $("#status").textContent = `Xong: ${esc(job.filename)} · ${qs.length} câu`;
+  else if (job.state === "error") $("#status").innerHTML = `<span style="color:var(--err)">Không tách được đề: ${esc(job.error)}</span>`;
+  $("#summary").innerHTML = qs.length ? `
+    <div class="stat"><b>${qs.length}</b><span>câu tách được</span></div>
+    <div class="stat"><b style="color:var(--ok)">${cnt("approved_for_rank")}</b><span>vào xếp hạng</span></div>
+    <div class="stat"><b style="color:var(--warn)">${flagged}</b><span>chờ giáo viên duyệt</span></div>
+    <div class="stat"><b style="color:var(--dup)">${cnt("duplicate_linked")}</b><span>trùng câu đã có</span></div>` : "";
+  $("#cards").innerHTML = qs.map((q, i) => card(Object.assign({ idx: i }, q))).join("");
+  const ready = job.state === "done";
+  $("#exportRow").hidden = !ready;
+  if (ready) $("#exportLink").href = `/api/jobs/${job.id}/export`;
+}
+
+async function poll(id) {
+  const r = await fetch("/api/jobs/" + id);
+  const job = await r.json();
+  render(job);
+  if (job.state === "done" || job.state === "error") { clearInterval(timer); setBusy(false); }
+}
+
+function setBusy(b) { document.querySelectorAll("button").forEach((x) => (x.disabled = b)); }
+
+async function upload(name, buf) {
+  clearInterval(timer);
+  setBusy(true);
+  currentJob = null; $("#exportRow").hidden = true;
+  $("#summary").innerHTML = ""; $("#cards").innerHTML = "";
+  $("#status").innerHTML = `<span class="spin"></span>Đang gửi ${esc(name)}…`;
+  let bin = ""; const bytes = new Uint8Array(buf);
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  const r = await fetch("/api/jobs", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ filename: name, data_b64: btoa(bin) }) });
+  const j = await r.json();
+  if (!r.ok) { $("#status").innerHTML = `<span style="color:var(--err)">${esc(j.error)}</span>`; setBusy(false); return; }
+  currentJob = j.id;
+  timer = setInterval(() => poll(j.id), 1500);
+  poll(j.id);
+}
+
+const drop = $("#drop"), input = $("#file");
+drop.addEventListener("click", () => input.click());
+drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") input.click(); });
+["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", async (e) => { const f = e.dataTransfer.files[0]; if (f) upload(f.name, await f.arrayBuffer()); });
+input.addEventListener("change", async () => { const f = input.files[0]; if (f) upload(f.name, await f.arrayBuffer()); input.value = ""; });
+document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", async () => {
+  const name = b.dataset.demo; const r = await fetch("/demo/" + name); upload(name, await r.arrayBuffer());
+}));
+$("#checkLine").addEventListener("click", async () => {
+  const line = $("#line").value.trim(); if (!line) return;
+  clearInterval(timer); setBusy(true);
+  $("#summary").innerHTML = ""; $("#cards").innerHTML = card({ so_cau: "", line, result: null });
+  $("#status").innerHTML = '<span class="spin"></span>AI đang kiểm duyệt câu…';
+  const r = await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ line }) });
+  const j = await r.json(); setBusy(false);
+  $("#status").textContent = r.ok ? "Xong" : j.error;
+  if (r.ok) $("#cards").innerHTML = card({ so_cau: "", line, result: j.result });
+});
+</script>
+</body>
+</html>
