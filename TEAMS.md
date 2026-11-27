@@ -11,10 +11,10 @@
 
 | STT | Họ và tên | Mã học viên | Vai trò | Phần việc chính |
 |---|---|---|---|---|
-| 1 | [CẦN SỬA] Tên thành viên 1 | CANSUA1 | Đội trưởng | Phỏng vấn + khảo sát |
-| 2 | [CẦN SỬA] Tên thành viên 2 | CANSUA2 | Thành viên | Số hoá đề + bộ câu thử |
-| 3 | [CẦN SỬA] Tên thành viên 3 | CANSUA3 | Thành viên | Khung app + nối model |
-| 4 | [CẦN SỬA] Tên thành viên 4 | CANSUA4 | Thành viên | Chi phí + slide |
+| 1 | Nguyễn Văn Lên | 2A202604007 | Đội trưởng | Phỏng vấn + khảo sát |
+| 2 | Cao Phạm Tân Khải | 2A202603883 | Thành viên | Số hoá đề + bộ câu thử |
+| 3 | Lê Thị Ly | 2A202603989 | Thành viên | Khung app + nối model |
+| 4 | Hoàng Ngọc Hiệu | 2A202603976 | Thành viên | Chi phí + slide |
 
 **Quy tắc điền**
 - **Lớp:** `L3A` hoặc `L3B`. **Track:** một chữ `A` (EdTech), `B` (Y tế), `C` (Du lịch), `D` (Thương mại điện tử), `E` (Tài chính) hoặc `F` (Làn khác). **Link repo:** link GitHub công khai của nhóm.

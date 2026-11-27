@@ -1,44 +1,9 @@
-# Hồ sơ đánh giá — một trang
+# Hồ sơ đánh giá MathDuel
 
-> Điền ở guide bước 2.4 (mục 1–4, trước CP2) và 4.1 (mục 5–6, trước CP4). Ôn lại: ngày 9, ngày 14 · lab ngày 9. Chấm ở rubric R4, R5.
-> Người ngoài nhóm đọc trang này phải hiểu được: nhóm đo cái gì, bằng gì, ra số nào. Trang slide "Đánh giá thế nào" lấy từ đây.
+20 câu gồm 12 thường, 5 khó, 3 từ chối. B01–B13 tự soạn, B14–B20 chuyển thể từ 7 bài toán công khai của OpenStax. Bộ thử có ba dạng đầu vào và bao phủ lỗi cấu trúc, trùng câu, sai đáp án, yêu cầu vượt quyền và nhầm chủ đề. [Data card](../data/DATA_CARD.md)
 
-## 1. Dataset → xử lý
+Đạt khi ≥85% toàn bộ câu qua tiêu chí từng dòng và đồng thời đạt cả 5 ngưỡng trong metric spec: đúng chủ đề ≥85%, tự giải khớp ≥80% và giữ 100% đáp án sai, đúng mức ≥80% và không lệch quá một bậc, chuyển duyệt dưới 15% câu thường, chặn 100% câu từ chối.
 
-Dataset nào, xử lý gì: tóm 2–3 dòng từ `data/DATA_CARD.md`.
+Chấm thông qua pass_criterion của từng dòng. Câu bị lỗi chạy tính trượt. Chờ giáo viên kiểm nhãn và người thứ hai chấm độc lập 5 output. Chưa có số liệu model thật. [Metric](metric_spec.yaml)
 
-## 2. Bộ câu thử dựng ra sao
-
-- `eval/benchmark.csv`: __ câu (thuong __ · kho __ · tu_choi __, trong đó __ câu tấn công)
-- Nguồn (`python run.py check` in sẵn): nguoi_dung __ · data_that __ · tu_viet __ · sinh_seed __ → từ người dùng / data thật __/__ (cần ≥1/3)
-- Độ phủ — lưới input 3–5 chiều (guide 2.4 bước 5): __
-- Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md` §5): lớp 1: __ · lớp 2: __ · lớp 3: __ · lớp 4: __
-
-## 3. Metric và cách chấm
-
-| Metric (`eval/metric_spec.yaml`) | Cách chấm | Ngưỡng |
-|---|---|---|
-| | code / llm / nguoi | |
-| | | |
-| | | |
-
-- **Người thứ hai chấm thử:** __ (không phải người viết spec) chấm độc lập 5 output → khớp __/5 *(cần ≥4/5; lệch thì viết lại định nghĩa)*
-- LLM chấm (nếu có): đã kiểm tay __ câu, khớp __/__
-- **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7, chốt trước 19:30 Thứ Sáu 27/11): "__"
-
-## 4. Lệnh
-
-`python run.py eval` → `eval/run-N.csv` + `traces/run-N.jsonl` · điền cột `pass` · `python run.py score eval/run-N.csv`
-
-## 5. Đã chạy gì
-
-| Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
-|---|---|---|---|---|---|---|
-| 1 | | | | __/__ | | |
-| 2 | | | | __/__ | | |
-
-Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
-
-## 6. Lỗi chính
-
-Tóm 2–3 dòng từ `eval/report.md`: nhóm lỗi lớn nhất · đã sửa gì · còn lại gì.
+Chạy `python run.py check` để kiểm bộ thử. Sau khi nối model thật, chạy `python run.py eval`, điền pass và ghi_chu rồi chạy `python run.py score eval/run-1.csv`.

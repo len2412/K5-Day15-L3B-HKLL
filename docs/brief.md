@@ -15,13 +15,13 @@
 
 ## Lõi AI cho hackathon
 
-Bước 2 và 3 làm thật; phần PvP dùng mock.
+CP2 nhận một câu đã số hoá kèm đáp án, chạy model giả và trả thẻ sẵn sàng hoặc lý do cần giáo viên duyệt. CP3 nối model thật cho lát cắt này. OCR, lọc trùng và PvP đầy đủ thuộc lộ trình sản phẩm.
 
 ## Chỉ số đo
 
 - % tag chủ đề khớp giáo viên (≥85% trên 20–30 câu)
 - % câu AI tự giải khớp đáp án
-- Mức lệch giữa elo AI đoán và elo thật
+- CP2 đối chiếu mức và Elo quy đổi với nhãn tham chiếu. Sai lệch với Elo thực nghiệm cần dữ liệu trận thật.
 
 ## Việc cần làm ngay
 

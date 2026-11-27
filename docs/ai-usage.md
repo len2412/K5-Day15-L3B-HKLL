@@ -16,3 +16,8 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 | Slide, văn bản | | | | |
 
 **Không dùng AI để:** tạo người được phỏng vấn, trích dẫn, câu trả lời khảo sát; sửa kết quả các lượt đã chạy (`eval/run-*.csv`, `cost/simulate-*.csv`, `traces/`).
+
+
+## CP2 · 27/11/2026
+
+Codex soạn khung phân luồng, prompt, chuẩn đánh giá, bổ sung 7 câu từ OpenStax vào 13 tình huống thử hiện có. Codex rà một bài tự thuật công khai và ghi nguồn trong hồ sơ bằng chứng. Nhãn mức độ và đáp án đang chờ người kiểm độc lập.

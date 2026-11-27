@@ -1,0 +1,134 @@
+{
+  "version": "CT-GDPT-2018-Toan12-v1",
+  "reference": "Chuong trinh GDPT 2018 mon Toan lop 12 & Cau truc de thi tot nghiep THPT tu nam 2025 (QD 764/QD-BGDDT)",
+  "question_formats": {
+    "trac_nghiem": "Phan I: Trac nghiem nhieu phuong an lua chon (4 phuong an A, B, C, D)",
+    "dung_sai": "Phan II: Trac nghiem dung sai (4 menh de a, b, c, d)",
+    "tra_loi_ngan": "Phan III: Trac nghiem tra loi ngan (ket qua la so)"
+  },
+  "levels": {
+    "NB": {
+      "name": "Nhan biet",
+      "elo_min": 800,
+      "elo_max": 1100,
+      "elo_default": 950,
+      "criteria": "Nhan dien truc tiep cong thuc, dinh nghia, tinh chat co ban; tinh toan 1 buoc."
+    },
+    "TH": {
+      "name": "Thong hieu",
+      "elo_min": 1100,
+      "elo_max": 1400,
+      "elo_default": 1250,
+      "criteria": "Hieu ban chat, bien doi 2-3 buoc, giai bai toan chuan muc quen thuoc."
+    },
+    "VD": {
+      "name": "Van dung",
+      "elo_min": 1400,
+      "elo_max": 1700,
+      "elo_default": 1550,
+      "criteria": "Ket hop nhieu kien thuc, bai toan co tham so hoac mo hinh hoa thuc te muc kha."
+    },
+    "VDC": {
+      "name": "Van dung cao",
+      "elo_min": 1700,
+      "elo_max": 2000,
+      "elo_default": 1850,
+      "criteria": "Bai toan tong hop phuc tap, toi uu hoa thuc te nang cao, danh gia bat dang thuc hoac bien luan nhieu tang."
+    }
+  },
+  "topics": [
+    {
+      "code": "HAM_SO",
+      "name": "Ung dung dao ham de khao sat va ve do thi ham so",
+      "keywords": [
+        "đạo hàm", "đồng biến", "nghịch biến", "cực trị", "cực đại", "cực tiểu",
+        "giá trị lớn nhất", "giá trị nhỏ nhất", "gtln", "gtnn", "tiệm cận",
+        "đồ thị hàm số", "bảng biến thiên", "khảo sát hàm số"
+      ],
+      "subtopics": [
+        "Tinh don dieu va cuc tri cua ham so",
+        "Gia tri lon nhat va gia tri nho nhat cua ham so",
+        "Duong tiem can (ngang, dung, xien) cua do thi ham so",
+        "Khao sat su bien thien va ve do thi mot so ham so co ban",
+        "Ung dung dao ham giai quyet bai toan thuc te"
+      ]
+    },
+    {
+      "code": "VECTO_OXYZ",
+      "name": "Vecto va he truc toa do trong khong gian Oxyz",
+      "keywords": [
+        "oxyz", "tọa độ", "vectơ", "vecto", "mặt phẳng", "đường thẳng",
+        "mặt cầu", "pháp tuyến", "chỉ phương", "tích vô hướng", "tích có hướng",
+        "khoảng cách trong không gian", "góc giữa hai đường thẳng", "góc giữa đường thẳng và mặt phẳng"
+      ],
+      "subtopics": [
+        "Vecto va cac phep toan vecto trong khong gian",
+        "Toa do diem, toa do vecto va bieu thuc toa do cac phep toan",
+        "Phuong trinh mat phang trong khong gian Oxyz",
+        "Phuong trinh duong thang trong khong gian Oxyz",
+        "Phuong trinh mat cau, goc va khoang cach trong Oxyz"
+      ]
+    },
+    {
+      "code": "THONG_KE",
+      "name": "Cac so dac trung do muc do phan tan cua mau so lieu ghep nhom",
+      "keywords": [
+        "mẫu số liệu ghép nhóm", "khoảng biến thiên", "khoảng tứ phân vị",
+        "tứ phân vị", "phương sai", "độ lệch chuẩn", "tần số", "nhóm chứa",
+        "trung vị", "mốt"
+      ],
+      "subtopics": [
+        "Khoang bien thien va khoang tu phan vi cua mau so lieu ghep nhom",
+        "Phuong sai va do lech chuan cua mau so lieu ghep nhom"
+      ]
+    },
+    {
+      "code": "NGUYEN_HAM_TICH_PHAN",
+      "name": "Nguyen ham va Tich phan",
+      "keywords": [
+        "nguyên hàm", "tích phân", "diện tích hình phẳng", "thể tích khối tròn xoay",
+        "∫", "dx", "f(x)dx", "vận tốc", "quãng đường"
+      ],
+      "subtopics": [
+        "Nguyen ham va bang nguyen ham co ban",
+        "Tich phan xac dinh va tinh chat",
+        "Ung dung tich phan tinh dien tich hinh phang",
+        "Ung dung tich phan tinh the tich khoi tron xoay va bai toan vat ly/thuc te"
+      ]
+    },
+    {
+      "code": "XAC_SUAT",
+      "name": "Xac suat co dieu kien va cong thuc Bayes",
+      "keywords": [
+        "xác suất", "có điều kiện", "bayes", "biến cố", "toàn phần",
+        "p(a|b)", "p(b|a)", "độc lập", "ngẫu nhiên", "rút ngẫu nhiên"
+      ],
+      "subtopics": [
+        "Xac suat co dieu kien P(A|B)",
+        "Cong thuc nhan xac suat",
+        "Cong thuc xac suat toan phan",
+        "Cong thuc Bayes"
+      ]
+    },
+    {
+      "code": "HINH_KHONG_GIAN_CO_DIEN",
+      "name": "Hinh hoc khong gian tong hop (the tich, goc, khoang cach)",
+      "keywords": [
+        "hình chóp", "lăng trụ", "tứ diện", "thể tích khối chóp", "thể tích lăng trụ",
+        "khoảng cách từ điểm đến mặt phẳng", "góc nhị diện", "vuông góc với đáy",
+        "hình hộp", "hình lập phương"
+      ],
+      "subtopics": [
+        "Goc va goc nhi dien trong khong gian",
+        "Khoang cach trong khong gian",
+        "The tich khoi chop, khoi lang tru, khoi da dien"
+      ]
+    }
+  ],
+  "out_of_scope_hints": [
+    "vật lý", "điện xoay chiều", "con lắc lò xo", "hóa học", "mol", "phản ứng hóa học",
+    "tiếng anh", "ngữ văn", "lịch sử", "địa lý", "sinh học", "toán lớp 9", "hệ phương trình bậc nhất hai ẩn lớp 9",
+    "công thức nấu ăn", "lập trình python"
+  ],
+  "confidence_threshold": 0.7
+}
