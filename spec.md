@@ -221,4 +221,4 @@ flowchart TD
 
 | Thời điểm | Đổi gì | Vì sao |
 |---|---|---|
-| | | |
+| 19:02 Thứ Bảy 28/11 | Bổ sung đủ 4 file reflection cá nhân trong `reflection/` (`cao-pham-tan-khai.md`, `nguyen-van-len.md`, `le-thi-ly.md`, `hoang-ngoc-hieu.md`). Không sửa chuẩn "đạt", bộ câu thử, số liệu bằng chứng hay kết quả các lượt đã chạy. | Hoàn thiện hạng mục bắt buộc trước hạn chót 23:59 Thứ Bảy 28/11 (guide bước 5.3). |
