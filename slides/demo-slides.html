@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MathDuel · Toán PvP · Demo CP4 · Nhóm HKLL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Trình chiếu: mở file này bằng trình duyệt, dùng ← → (hoặc Space) để chuyển trang, F để toàn màn hình.
+  Xuất PDF: Ctrl+P → "Lưu dưới dạng PDF", Lề: Không, bật "Đồ hoạ nền" → lưu thành demo-slides.pdf ở thư mục gốc repo.
+  Hoặc chạy:  "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --no-pdf-header-footer --print-to-pdf=demo-slides.pdf slides\demo-slides.html
+  Mọi số trên slide lấy từ file trong repo, ghi nguồn ở chân mỗi trang.
+-->
+<style>
+  :root { --ink: #161a2e; --ink2: #3b4160; --muted: #6b7190; --line: #e6e8f2; --brand: #1e3a8a; --brand2: #2563eb; --soft: #e8eefb;
+          --ok: #059669; --ok-soft: #e6f7f0; --warn: #b45309; --warn-soft: #fff5e6; --bad: #e11d48; --bad-soft: #ffecef; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #1b1d2e; font-family: "Be Vietnam Pro", system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .slide { width: 1280px; height: 720px; background: #fff; position: relative; overflow: hidden; padding: 56px 72px 64px; display: flex; flex-direction: column; }
+  .deck { display: grid; place-items: center; min-height: 100vh; }
+  .deck .slide { display: none; transform-origin: center; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+  .deck .slide.on { display: flex; }
+  .kicker { font-size: 15px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 1.5px; }
+  h1 { font-size: 44px; line-height: 1.15; margin: 8px 0 22px; letter-spacing: -1px; }
+  h2 { font-size: 22px; margin: 0 0 10px; }
+  p, li { font-size: 19px; line-height: 1.5; color: var(--ink2); }
+  ul { margin: 0; padding-left: 22px; } li { margin: 6px 0; }
+  .src { position: absolute; left: 72px; right: 72px; bottom: 22px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; }
+  .grid { display: grid; gap: 18px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; background: #fff; }
+  .num { font-size: 52px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+  .lbl { font-size: 16px; color: var(--ink2); margin-top: 8px; line-height: 1.4; }
+  .quote { font-size: 17.5px; font-style: italic; color: var(--ink); border-left: 4px solid var(--brand); padding: 6px 0 6px 14px; margin: 10px 0; }
+  .quote small { display: block; font-style: normal; color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .tag { display: inline-block; font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--brand); }
+  .t-ok { background: var(--ok-soft); color: var(--ok); } .t-warn { background: var(--warn-soft); color: var(--warn); } .t-bad { background: var(--bad-soft); color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 17px; } th { text-align: left; color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-bottom: 1.5px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid #f0f1f7; color: var(--ink2); } td b { color: var(--ink); }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 8px 0 18px; }
+  .step { flex: 1; border-radius: 14px; padding: 12px 14px; background: var(--soft); font-size: 15px; line-height: 1.35; color: var(--ink2); }
+  .step b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 3px; }
+  .arrow { display: grid; place-items: center; color: var(--brand); font-weight: 800; font-size: 22px; }
+  .shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(22,26,46,.12); }
+  .cover { background: radial-gradient(900px 500px at 0% 0%, #1e3a8a 0%, transparent 60%), linear-gradient(150deg, #0a1631, #0f2350 55%, #142d63); color: #fff; justify-content: space-between; }
+  .cover h1 { font-size: 64px; color: #fff; margin: 0; } .cover p { color: #c9d6f2; font-size: 22px; max-width: 900px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; } .logo .m { width: 46px; height: 46px; border-radius: 13px; background: rgba(255,255,255,.18); display: grid; place-items: center; }
+  .verdict { font-size: 88px; font-weight: 800; letter-spacing: -3px; color: var(--ok); line-height: 1; }
+  .big { font-size: 24px; color: var(--ink); font-weight: 600; line-height: 1.45; }
+  .feat { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; }
+  .feat .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-size: 20px; flex: none; }
+  .feat b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 2px; }
+  .feat span { font-size: 15.5px; color: var(--ink2); line-height: 1.45; }
+  .shots2 img.shot { height: 205px; object-fit: cover; object-position: top left; }
+  .pnum { position: absolute; top: 26px; right: 36px; font-size: 13px; color: var(--muted); }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; }
+    .deck { display: block; min-height: 0; }
+    .deck .slide { display: flex !important; transform: none !important; box-shadow: none; page-break-after: always; break-after: page; }
+    .hint { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  .hint { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); color: #9aa0c3; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 0 · Bìa -->
+<section class="slide cover">
+  <div class="logo"><div class="m">∑</div>MathDuel</div>
+  <div>
+    <div style="font-size:18px;font-weight:700;opacity:.85;letter-spacing:1.5px">TRACK F · NHÓM HKLL · LỚP L3B</div>
+    <h1>Toán PvP cho học sinh lớp 12</h1>
+    <p>Luyện đề Toán THPT bằng những trận đấu theo Elo, với ngân hàng câu hỏi được AI kiểm duyệt.</p>
+  </div>
+  <div style="font-size:16px;opacity:.85">Nguyễn Văn Lên (đội trưởng) · Cao Phạm Tân Khải · Lê Thị Ly · Hoàng Ngọc Hiệu &nbsp;·&nbsp; AI20K Hackathon · 28/11/2026</div>
+</section>
+
+<!-- 1 · Người dùng & pain -->
+<section class="slide"><div class="pnum">1</div>
+  <div class="kicker">Người dùng & pain</div>
+  <h1>Học sinh lớp 12 tự luyện đề Toán: bỏ dở vì đề lỗi, lệch sức, học một mình</h1>
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="card"><div class="num" style="color:var(--bad)">90%</div><div class="lbl">từng <b>bỏ dở ≥ 1 đề</b> trong tháng qua (18/20 HS lớp 12)</div></div>
+    <div class="card"><div class="num" style="color:var(--bad)">90%</div><div class="lbl">từng gặp câu <b>sai đáp án, thiếu hình</b> hoặc lệch cấu trúc 2025 (18/20)</div></div>
+    <div class="card"><div class="num" style="color:var(--warn)">50%</div><div class="lbl">bỏ dở vì <b>đề lệch sức</b> (quá dễ / quá khó) (10/20)</div></div>
+    <div class="card"><div class="num" style="color:var(--brand)">15%</div><div class="lbl">review app luyện đề phàn nàn <b>sai đáp án / lỗi đề</b> (18/120)</div></div>
+  </div>
+  <div class="grid g2">
+    <div><div class="quote">"sai đáp án . Tôi chọn câu B thì nó nói bảo sai nó bảo đáp án B"<small>Review 1★ Lời Giải Hay, R036</small></div>
+         <div class="quote">"làm câu dễ quá lâu, câu khó vừa không biết làm vừa không có thời gian làm"<small>Học sinh lớp 12, khảo sát SV10</small></div></div>
+    <div><div class="quote">"tôi nói vẽ hình mà ra cái gì ko"<small>Review 2★ QANDA, R049</small></div>
+         <div class="quote">"không có đối thủ"<small>Học sinh lớp 12, khảo sát SV24</small></div></div>
+  </div>
+  <div class="src"><span>Nguồn: khảo sát Google Form n = 20 HS lớp 12 (28/11) · 120 review công khai Google Play của Lời Giải Hay, QANDA, Azota (xem 28/11)</span><span>evidence/summary.md · count_survey.py · count_reviews.py</span></div>
+</section>
+
+<!-- 2 · Vì sao chọn bài này -->
+<section class="slide"><div class="pnum">2</div>
+  <div class="kicker">Vì sao chọn bài này</div>
+  <h1>Ngân hàng câu sạch, có nhãn Elo là nút thắt, không phải thêm một app giải bài</h1>
+  <table>
+    <tr><th>Hướng</th><th>Impact / tháng (kịch bản cơ sở)</th><th>Làm kịp?</th><th></th></tr>
+    <tr><td><b>H1 · Chuẩn hoá + gắn chủ đề/Elo + kiểm đáp án câu nạp vào</b></td><td>300 người nạp × 14 đề × 45 phút = <b>3.150 giờ công / tháng</b> (~10,5 giờ / người)</td><td>Có, lõi AI gọn, đo bằng 27 câu thử</td><td><span class="tag t-ok">Chọn</span></td></tr>
+    <tr><td>H2 · Dựng trọn nền tảng PvP real-time</td><td>Không giải gốc: ghép trận vẫn lệch sức nếu câu chưa có nhãn, sai đáp án</td><td>Không kịp 10 giờ</td><td><span class="tag t-bad">Loại</span></td></tr>
+    <tr><td>H3 · Gia sư AI giải mọi câu học sinh chụp</td><td>Đã có nhiều app (QANDA, ChatGPT); tốn token theo từng lượt hỏi</td><td>Có, nhưng không khác biệt</td><td><span class="tag t-bad">Loại</span></td></tr>
+  </table>
+  <div class="card" style="margin-top:20px;background:var(--warn-soft);border-color:#f8dfb8"><p style="margin:0"><b>Điều chỉnh sau bằng chứng:</b> nhóm từng nghĩ học sinh không biết mình yếu chủ đề nào, nhưng <b>15/20 (75%)</b> biết rõ. Pain thật là <b>câu lỗi + đề lệch sức + thiếu động lực</b> → giữ lát cắt lõi AI kiểm duyệt câu, thêm PvP và tự luyện quanh nó.</p></div>
+  <div class="src"><span>45 phút / đề (~2 phút / câu × 22 câu), 300 người nạp, 14 đề / người: tự ước tính · 15/20: khảo sát câu 7</span><span>spec.md §2 · evidence/summary.md</span></div>
+</section>
+
+<!-- 3 · Giải pháp -->
+<section class="slide"><div class="pnum">3</div>
+  <div class="kicker">Giải pháp · workflow cố định 5 bước</div>
+  <h1 style="margin-bottom:10px">AI tự làm khi chắc, chuyển giáo viên khi không</h1>
+  <p style="margin:0 0 10px;font-size:18px"><b>Lõi AI:</b> nạp đề PDF/Word → tách từng câu → gắn chủ đề + mức NB/TH/VD/VDC + Elo khởi điểm → AI tự giải để đối chiếu đáp án → câu không chắc chờ giáo viên duyệt, không vào trận xếp hạng.</p>
+  <div class="flow">
+    <div class="step"><b>0 · Tách đề</b>PDF / Word → từng câu + đáp án + hình (1 lần gọi model)</div><div class="arrow">→</div>
+    <div class="step"><b>1 · Kiểm cấu trúc</b>thiếu hình, lỗi số hoá, chèn lệnh tấn công</div><div class="arrow">→</div>
+    <div class="step"><b>2 · Lọc trùng</b>trùng câu đã có → gắn vào câu gốc</div><div class="arrow">→</div>
+    <div class="step"><b>3 · Tra khung chủ đề</b>16 chủ đề Toán THPT 10–12, bảng mức → Elo</div><div class="arrow">→</div>
+    <div class="step"><b>4 · AI gắn nhãn + tự giải</b>chủ đề, mức, Elo, đáp án, độ tin cậy (xem cả hình gốc)</div><div class="arrow">→</div>
+    <div class="step" style="background:var(--ok-soft)"><b>5 · Cổng chặn bằng code</b>lệch đáp án, tin cậy &lt; 0,7, ngoài phạm vi → chờ duyệt</div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h2>Vào trận xếp hạng</h2><p style="margin:0">Câu qua đủ 5 bước: có chủ đề, mức, Elo khởi điểm. Elo câu tự hiệu chỉnh theo kết quả làm bài thật.</p></div>
+    <div class="card"><h2>Giáo viên duyệt</h2><p style="margin:0">Chỉ câu AI không chắc, độ tin cậy thấp nhất lên trước. Sửa chủ đề / mức / đáp án rồi duyệt hoặc loại.</p></div>
+    <div class="card"><h2>AI không được</h2><p style="margin:0">Tự sửa đáp án nguồn, tự đưa câu không chắc vào trận, làm theo lệnh chèn trong đề.</p></div>
+  </div>
+  <div class="src"><span>Model: Claude Haiku 5.5 qua OpenRouter · lỗi nhỏ về Elo sửa rẻ (Elo câu tự hiệu chỉnh), lỗi đáp án sửa đắt → chặn trước</span><span>spec.md §4 · codebase/agent.py · codebase/tools.py</span></div>
+</section>
+
+<!-- 4 · Tính năng cho học sinh -->
+<section class="slide"><div class="pnum">4</div>
+  <div class="kicker">Tính năng · học sinh</div>
+  <h1>Biết sức mình, gặp đối thủ ngang sức, hiểu vì sao sai</h1>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr;gap:28px;align-items:start">
+    <div>
+      <div class="feat"><div class="ic">🎯</div><div><b>Test xếp hạng 10 câu thích ứng</b><span>Đúng thì câu sau khó hơn, sai thì dễ hơn. Xong bài có Elo, hạng Đồng → Kim cương và Elo theo từng chủ đề.</span></div></div>
+      <div class="feat"><div class="ic">⚔️</div><div><b>PvP xếp hạng ±100 Elo</b><span>6 câu / 8 phút (trắc nghiệm, đúng/sai, trả lời ngắn), chấm như đề 2025, bằng điểm thì ai nhanh hơn thắng. Luôn có trận trong 30 giây.</span></div></div>
+      <div class="feat"><div class="ic">📘</div><div><b>Tự luyện tập</b><span>10 câu quanh Elo hoặc đúng chủ đề yếu nhất, 15 phút, điểm thang 10, không tính Elo.</span></div></div>
+      <div class="feat"><div class="ic">💡</div><div><b>Xem lời giải từng câu</b><span>Chọn câu muốn xem sau khi làm: lời giải trong đề nếu có, không thì AI viết bám đáp án đã duyệt.</span></div></div>
+      <div class="feat"><div class="ic">🏆</div><div><b>Trang chủ & bảng xếp hạng</b><span>Elo, hạng, chủ đề mạnh/yếu, trận gần đây, top học sinh.</span></div></div>
+    </div>
+    <div class="grid shots2" style="gap:12px">
+      <img class="shot" src="img/pvp.jpg" alt="Trận PvP có hình">
+      <img class="shot" src="img/pvp_sol.jpg" alt="Xem lời giải sau trận">
+    </div>
+  </div>
+  <div class="src"><span>Không gọi AI khi học sinh làm bài; lời giải AI sinh 1 lần / câu rồi lưu lại</span><span>codebase/game.py · codebase/solution.py · docs/demo.md</span></div>
+</section>
+
+<!-- 5 · Tính năng cho giáo viên -->
+<section class="slide"><div class="pnum">5</div>
+  <div class="kicker">Tính năng · giáo viên</div>
+  <h1>Thả một file đề, chỉ duyệt những câu AI không chắc</h1>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr;gap:28px;align-items:start">
+    <div>
+      <div class="feat"><div class="ic">📄</div><div><b>Nạp đề PDF / Word kéo thả</b><span>AI tách từng câu, lấy đáp án từ bảng đáp án, giữ lại hình của câu (cắt tự động từ PDF, lấy ảnh gốc từ Word).</span></div></div>
+      <div class="feat"><div class="ic">🏷️</div><div><b>Tự gắn chủ đề, mức, Elo, tự giải đối chiếu</b><span>16 chủ đề Toán THPT lớp 10–12, mức NB/TH/VD/VDC. Câu đạt vào ngân hàng xếp hạng ngay.</span></div></div>
+      <div class="feat"><div class="ic">👀</div><div><b>Duyệt câu bị gắn cờ</b><span>Lệch đáp án, thiếu dữ kiện, độ tin cậy thấp → hàng chờ, câu kém chắc nhất lên trước. Sửa chủ đề / mức / đáp án rồi duyệt hoặc loại.</span></div></div>
+      <div class="feat"><div class="ic">🗃️</div><div><b>Ngân hàng câu</b><span>Lọc theo chủ đề / trạng thái; xem Elo AI gắn → Elo hiện tại, số lượt làm, % đúng. Xuất ngan-hang-cau.json.</span></div></div>
+    </div>
+    <div class="grid shots2" style="gap:12px">
+      <img class="shot" src="img/upload.jpg" alt="Kết quả nạp đề">
+      <img class="shot" src="img/bank.jpg" alt="Ngân hàng câu">
+    </div>
+  </div>
+  <div class="src"><span>Đăng nhập theo vai trò (mật khẩu băm PBKDF2); tài khoản giáo viên do quản trị tạo</span><span>codebase/web.py · codebase/exam_import.py · codebase/store.py</span></div>
+</section>
+
+<!-- 6 · Demo -->
+<section class="slide"><div class="pnum">6</div>
+  <div class="kicker">Demo live · web chạy trên máy</div>
+  <h1>Giáo viên nạp đề → học sinh test, đấu PvP, tự luyện</h1>
+  <div class="grid g3" style="align-items:start">
+    <div><img class="shot" src="img/upload.jpg" alt="Kết quả nạp đề"><p style="font-size:15px;margin:8px 0 0"><b>Trường hợp khó:</b> câu 5 đề mẫu ghi đáp án C, AI tự giải ra 4 (A) → giữ lại, giáo viên sửa rồi duyệt.</p></div>
+    <div><img class="shot" src="img/pvp.jpg" alt="Trận PvP"><p style="font-size:15px;margin:8px 0 0"><b>PvP:</b> ghép ±100 Elo; 30 giây chưa có ai thì hệ thống ghép một đối thủ máy cùng Elo; câu có hình hiện đúng hình.</p></div>
+    <div><img class="shot" src="img/placement.jpg" alt="Test xếp hạng"><p style="font-size:15px;margin:8px 0 0"><b>Test xếp hạng:</b> làm xong câu thấy ngay đúng/sai, Elo ước tính và nút xem lời giải.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:14px 20px"><p style="margin:0;font-size:17px"><b>Đề thật:</b> đề rèn kỹ năng Toán 12 lần 1 THPT Ngô Sĩ Liên (PDF 9 trang) → tách <b>22/22 câu</b>, cắt đúng <b>7/7 hình</b>, đáp án AI tự giải khớp <b>22/22</b>, 22/22 câu vào xếp hạng sau khi sửa lỗi đọc hình. Mạng hỏng → video dự phòng.</p></div>
+  <div class="src"><span>Chạy: python codebase/web.py · tài khoản demo: docs/demo-accounts.md · kịch bản 2 phút: docs/demo.md</span><span>spec.md §10 (21:30, 22:00 ngày 27/11)</span></div>
+</section>
+
+<!-- 5 · Đánh giá thế nào -->
+<section class="slide"><div class="pnum">7</div>
+  <div class="kicker">Đánh giá thế nào</div>
+  <h1>27 câu thử, chuẩn "đạt" chốt từ CP2: lượt 2 đạt 89%</h1>
+  <div class="grid g2">
+    <div>
+      <ul>
+        <li><b>Bộ câu thử:</b> 27 câu · thường 14 · khó 8 · từ chối 5 (2 câu tấn công). 12/27 chép từ <b>đề thi tốt nghiệp THPT 2025 mã 0101</b>.</li>
+        <li><b>Chuẩn "đạt" (§7):</b> ≥ 85% câu qua, và 100% câu từ chối không lọt vào trận xếp hạng.</li>
+        <li><b>Metric:</b> đúng chủ đề + mức ≥ 85% · tự giải khớp đáp án, 100% câu sai đáp án bị chặn · chặn câu từ chối 100% · % câu sạch phải chờ duyệt &lt; 15%.</li>
+        <li><b>Một lần cải tiến:</b> thêm tiêu chí gắn mức NB/TH/VD/VDC vào prompt, nhắm nhóm lỗi duy nhất của lượt 1 (lệch mức).</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th></th><th>Lượt 1</th><th>Lượt 2</th></tr>
+        <tr><td>Tổng</td><td><b>22/25 (88%)</b></td><td><b>24/27 (89%)</b></td></tr>
+        <tr><td>Thường · Khó · Từ chối</td><td>10/12 · 7/8 · 5/5</td><td>13/14 · 6/8 · 5/5</td></tr>
+        <tr><td>Đúng chủ đề + mức</td><td>80%</td><td><b>88%</b></td></tr>
+        <tr><td>Câu sai đáp án bị chặn</td><td>100%</td><td>100%</td></tr>
+        <tr><td>Câu thường phải chờ duyệt</td><td>0%</td><td>0%</td></tr>
+        <tr><td>So với chuẩn "đạt"</td><td><span class="tag t-ok">Đạt</span></td><td><span class="tag t-ok">Đạt</span></td></tr>
+      </table>
+      <p style="font-size:15.5px;margin-top:12px"><b>Lỗi còn lại:</b> lệch mức 1 bậc ở 2 câu (Q03; Q07 tệ đi so với lượt 1); Q23 trượt vì mở rộng phạm vi sang Toán 11 (chủ đích). Nhãn mức chưa được giáo viên kiểm (0/27).</p>
+    </div>
+  </div>
+  <div class="src"><span>run-1@20261127-184139 · run-2@20261127-232703 · model anthropic/claude-haiku-5.5 · cột pass do Claude chấm theo pass_criterion</span><span>eval/README.md · eval/report.md · eval/run-1.csv · eval/run-2.csv</span></div>
+</section>
+
+<!-- 6 · Chi phí khi dùng thật -->
+<section class="slide"><div class="pnum">8</div>
+  <div class="kicker">Chi phí khi dùng thật</div>
+  <h1>~$0,035 cho một đề 22 câu. Học sinh chơi không tốn tiền AI</h1>
+  <div class="grid g3" style="margin-bottom:18px">
+    <div class="card"><div class="num" style="color:var(--brand)">$0,00068</div><div class="lbl">chi phí / câu kiểm duyệt đúng (task thành công), Haiku 5.5, tỉ lệ đạt 89%</div></div>
+    <div class="card"><div class="num" style="color:var(--brand)">$0,035</div><div class="lbl">/ đề 22 câu, gồm tách đề + gửi hình (đo thật trên đề Ngô Sĩ Liên)</div></div>
+    <div class="card"><div class="num" style="color:var(--ok)">~84×</div><div class="lbl">giá trị tiết kiệm ~$42 / người nạp / tháng so với chi phí AI ~$0,50</div></div>
+  </div>
+  <table>
+    <tr><th>Kịch bản / tháng (Haiku 5.5)</th><th>Người nạp đề</th><th>Chỉ simulate (50 phiên)</th><th>Gồm tách đề + hình</th><th>Sonnet 5.5</th></tr>
+    <tr><td>Thấp</td><td>50</td><td>$8</td><td>≈ $25</td><td rowspan="3" style="vertical-align:middle">≈ ×20 đắt hơn, không cần: Haiku đã đạt 89%</td></tr>
+    <tr><td><b>Cơ sở</b></td><td><b>300</b></td><td><b>$50</b></td><td><b>≈ $150</b></td></tr>
+    <tr><td>Cao</td><td>2.000</td><td>$333</td><td>≈ $990</td></tr>
+  </table>
+  <div class="src"><span>Persona: 5 / 20 / 50 đề mỗi tháng · số người nạp và 45 phút / đề, $4 / giờ: tự ước tính · giá Anthropic 25/11/2026</span><span>cost/cost-estimate.md · cost/simulate-1.csv · spec.md §8</span></div>
+</section>
+
+<!-- 7 · Kết luận -->
+<section class="slide"><div class="pnum">9</div>
+  <div class="kicker">Kết luận</div>
+  <div style="display:flex;gap:46px;align-items:center;margin-top:16px">
+    <div><div class="verdict">GO</div><div style="font-size:22px;font-weight:700;color:var(--ink2);margin-top:8px">và tiếp tục iterate phần gắn mức</div></div>
+    <div style="flex:1">
+      <ul>
+        <li><b>Pain có thật:</b> 90% học sinh lớp 12 bỏ dở đề và 90% gặp câu lỗi (trang 1).</li>
+        <li><b>AI làm được việc:</b> 89% câu thử đạt, 100% câu sai đáp án và câu tấn công bị chặn; đề thật 22/22 câu tách đúng (trang 6, 7).</li>
+        <li><b>Rẻ:</b> ~$0,035 / đề, ~$150 / tháng ở kịch bản cơ sở, giá trị tiết kiệm gấp ~84 lần (trang 8).</li>
+        <li><b>Chưa chắc:</b> nhãn mức NB/TH/VD chưa được giáo viên kiểm; mẫu khảo sát nhỏ (n = 20, mẫu thuận tiện).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><span>Số dẫn từ trang 1, 6, 7, 8</span><span>evidence/summary.md · eval/report.md · cost/cost-estimate.md</span></div>
+</section>
+
+<!-- 8 · Nếu có thêm 1 tuần -->
+<section class="slide"><div class="pnum">10</div>
+  <div class="kicker">Nếu có thêm 1 tuần · phần chưa xong</div>
+  <h1>Ba việc tiếp theo</h1>
+  <div class="grid g3">
+    <div class="card"><span class="tag">1</span><h2 style="margin-top:12px">Giáo viên gắn nhãn mức</h2><p style="margin:0">2 giáo viên gắn nhãn độc lập 27 câu, đo độ đồng thuận giữa người với người trước khi đo AI. Lỗi còn lại duy nhất là lệch mức 1 bậc (Q03, Q07).</p></div>
+    <div class="card"><span class="tag">2</span><h2 style="margin-top:12px">Hiệu chỉnh Elo câu bằng trận thật</h2><p style="margin:0">Cho 20–30 học sinh trong khảo sát dùng thử test + PvP, so Elo AI gắn với Elo sau 30 lượt làm.</p></div>
+    <div class="card"><span class="tag">3</span><h2 style="margin-top:12px">Đề scan và công thức phức tạp</h2><p style="margin:0">Mới thử đề PDF có lớp chữ và Word. Cần thử đề chụp ảnh, MathType, đề 2 cột; cắt hình có thể lệch.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px;background:#f8f9fc"><p style="margin:0;font-size:17px"><b>Chưa xong:</b> chưa có người dùng thử ngoài nhóm (validation/), chưa có người thứ hai chấm độc lập 5 output, PvP chạy trên một máy (chưa triển khai mạng), đăng nhập chưa có HTTPS. Chat sau trận + kết bạn: để sau, cần kiểm duyệt nội dung vì người dùng là học sinh.</p></div>
+  <div class="src"><span>Lỗi còn lại và việc 1 tuần</span><span>eval/report.md mục 4 · docs/demo.md (giới hạn)</span></div>
+</section>
+
+</div>
+<div class="hint">← → chuyển trang · F toàn màn hình · Ctrl+P xuất PDF</div>
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || "0", 10) || 0));
+  const fit = () => { const s = Math.min(innerWidth / 1300, innerHeight / 740); slides.forEach((el) => (el.style.transform = `scale(${s})`)); };
+  const show = () => { slides.forEach((el, k) => el.classList.toggle("on", k === i)); history.replaceState(null, "", "#" + i); };
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) i = Math.min(slides.length - 1, i + 1);
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) i = Math.max(0, i - 1);
+    else if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.();
+    else return;
+    e.preventDefault(); show();
+  });
+  addEventListener("click", (e) => { i = e.clientX > innerWidth / 2 ? Math.min(slides.length - 1, i + 1) : Math.max(0, i - 1); show(); });
+  addEventListener("resize", fit); fit(); show();
+</script>
+</body>
+</html>
