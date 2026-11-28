@@ -36,9 +36,9 @@ Chi phí / task thành công = chi phí trung bình mỗi phiên ÷ tỉ lệ đ
 
 ## 3. So với impact
 
-- Impact / người / tháng (`spec.md` §2): **chưa có số có nguồn**, đang chờ khảo sát / đào review của nhóm. Ước tính tạm *(tự ước tính)*: giáo viên tự gắn chủ đề + mức + soát đáp án mất ~2 phút / câu → 1 đề 22 câu ≈ 45 phút.
-- Chi phí / người nạp / tháng (cơ sở, Haiku 5.5): $0,17 theo simulate, ≈ $0,50 nếu tính cả tách đề và hình (308 câu × $0,0016).
-- **Kết luận một dòng:** với Haiku 5.5, kiểm duyệt một đề 22 câu tốn khoảng $0,035, rẻ hơn nhiều so với ~45 phút công giáo viên cho cùng việc. **Đáng làm** nếu số impact thật ở §2 xác nhận giáo viên đang tốn thời gian như ước tính. Không nên dùng Sonnet 5.5: đắt gấp ~20 lần mà lượt 2 với Haiku đã đạt 89%.
+- **Impact / người / tháng (`spec.md` §2 & `evidence/summary.md`):** bằng chứng 2 nguồn xác nhận `18/20 (90%)` học sinh lớp 12 khảo sát từng gặp câu sai đáp án/thiếu hình và `18/120 (15%)` review Google Play phàn nàn sai đáp án/lỗi đề; học sinh tự luyện trung vị 3–4 đề/tuần (~12 đề/tháng). Ở phía người nạp đề (cơ sở 300 người × 14 đề/tháng), nếu tự gắn chủ đề + mức + soát đáp án mất ~45 phút/đề (~2 phút/câu × 22 câu, *(tự ước tính)*) → tiết kiệm **~10,5 giờ / người nạp / tháng** (quy đổi tối thiểu $4/giờ *(tự ước tính)* ≈ **$42 / người nạp / tháng**).
+- **Chi phí / người nạp / tháng (cơ sở, Haiku 5.5):** **$0,17** theo simulate (chỉ bước kiểm duyệt câu), hoặc **≈ $0,50** nếu tính cả tách đề và hình (308 câu × $0,0016). Chi phí AI phía học sinh làm test & đấu PvP là **$0**.
+- **Kết luận một dòng:** với **Claude Haiku 5.5**, kiểm duyệt một đề 22 câu tốn khoảng **$0,035** (~$0,50/người nạp/tháng), rẻ hơn **~84 lần** giá trị ~10,5 giờ công/tháng tiết kiệm được → **Rất đáng làm với Haiku 5.5**. Không nên dùng Sonnet 5.5 vì đắt gấp ~20 lần trong khi lượt 2 với Haiku đã đạt 89% (vượt chuẩn §7).
 
 ## 4. Độ nhạy và chi phí ngoài model
 
