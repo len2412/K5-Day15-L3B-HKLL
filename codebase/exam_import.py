@@ -28,7 +28,8 @@ Nhiệm vụ: đọc tài liệu đề được gửi kèm và trả về DUY NH
    "dap_an": "B" | "a-Đúng, b-Sai, c-Đúng, d-Sai" | "0,25" | null,  // CHÉP từ bảng đáp án / đáp án ghi trong đề; không có thì null
    "co_hinh": true | false,                 // câu có hình vẽ / đồ thị / bảng biến thiên / bảng số liệu đi kèm
    "mo_ta_hinh": "<mô tả khách quan, ĐẦY ĐỦ những gì nhìn thấy trên hình: trục, mọi điểm có nhãn kèm toạ độ/giá trị ghi trên hình; không suy luận đáp án>" | "",
-   "hinh": [1, 2]                           // chỉ với file Word: số k của các [HÌNH k] thuộc câu này; PDF để []
+   "hinh": [1, 2],                          // chỉ với file Word: số k của các [HÌNH k] thuộc câu này; PDF để []
+   "loi_giai": "<CHÉP lời giải / hướng dẫn giải của câu này nếu tài liệu có phần lời giải; không có thì \"\">"
   }
 ]}
 

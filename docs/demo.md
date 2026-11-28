@@ -54,7 +54,8 @@ Chạy `python codebase/web.py` → http://localhost:8000. Đăng nhập bằng 
 
 **Học sinh**
 - *Test xếp hạng:* 10 câu thích ứng (đúng → câu sau khó hơn), bắt đầu Elo 1000, K giảm 160 → 40 → Elo ban đầu + Elo theo chủ đề. Chưa làm test thì không vào PvP.
-- *PvP:* "Tìm đối thủ xếp hạng" chỉ ghép người lệch tối đa ±100 Elo; sau 30 giây không có ai thì tự ghép với máy cùng Elo (máy trả lời theo xác suất Elo, giao diện ghi rõ là máy).
+- *PvP:* "Tìm đối thủ xếp hạng" chỉ ghép người lệch tối đa ±100 Elo; sau 30 giây không có ai thì tự ghép với máy cùng Elo. Theo quyết định của nhóm, máy hiện như một người chơi bình thường (tên + Elo), không báo là máy; đổi `BOT_DISCLOSE = True` trong `codebase/game.py` để hiện rõ "Máy (bot)".
+- *Xem lời giải:* sau mỗi câu test xếp hạng, và ở bảng xem lại sau trận PvP / bài tự luyện, học sinh bấm "Xem lời giải" ở câu muốn xem. Ưu tiên lời giải có trong đề (bước tách đề chép lại nếu đề có phần lời giải); không có thì AI viết lời giải bám đáp án đã duyệt, gọi model 1 lần / câu rồi lưu lại (`codebase/solution.py`). Chỉ mở sau khi đã làm câu đó / trận đã kết thúc.
 - *Tự luyện tập:* 10 câu quanh Elo của học sinh, hoặc theo chủ đề / chủ đề yếu nhất (chủ đề ít câu thì bù câu gần Elo), 15 phút, chấm điểm như đề 2025 quy ra thang 10, xem lại đáp án từng câu và chủ đề nên luyện thêm. Không đổi Elo người chơi; Elo câu cập nhật nhẹ (K 8). 6 câu (3 trắc nghiệm · 2 đúng/sai · 1 trả lời ngắn) chọn quanh Elo trung bình hai người, 8 phút. Điểm như đề 2025 (0,25 · 0,1/0,25/0,5/1 · 0,5); bằng điểm thì ai nộp nhanh hơn thắng. Sau trận: Elo người (K 64 trong 15 trận đầu, sau đó 20), Elo theo chủ đề, Elo câu (K 16); câu trả lời < 3 giây bị đánh dấu.
 - *Bảng xếp hạng.*
 

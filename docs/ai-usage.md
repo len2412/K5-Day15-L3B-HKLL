@@ -1,23 +1,16 @@
-# Khai báo dùng AI
-
-README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt buộc). Ghi chi tiết vào bảng dưới đây.
+# Khai báo dùng AI — Nhóm HKLL (Lớp L3B · Track F · MathDuel)
 
 > Luật của đề: dùng AI để làm bài thoải mái, nhưng **ai không giải thích được phần có tên mình thì phần đó nhận 0 điểm**. Khai thiếu không bị trừ; giấu mới bị.
 
 | Việc | Công cụ AI | AI làm gì | Người kiểm/sửa gì | Ai phụ trách |
 |---|---|---|---|---|
-| Code bản chạy thử | | | | |
-| Prompt / thiết kế lời gọi mô hình | | | | |
-| Đào data (viết script đếm, gợi ý nhãn) | | | Kiểm tay __ dòng, khớp __ | |
-| Rà câu hỏi phỏng vấn / khảo sát | | Chỉ rà câu dẫn dắt | | |
-| Viết câu thử (benchmark) | | | Mỗi câu thử có `source`; câu thử AI viết được ghi rõ | |
-| Sinh data `synthetic` (nếu có) | | | Seed __ · kiểm tay __ dòng | |
-| Chấm cột `pass` bằng LLM (nếu có) | | | Kiểm tra thủ công __ câu thử, khớp __/__ | |
-| Slide, văn bản | | | | |
+| Code bản chạy thử & Web Demo | Claude / Codex / Antigravity | Hỗ trợ viết khung workflow 5 bước (`agent.py`, `tools.py`), nối OpenRouter (`ai.py`), tách đề + cắt hình (`exam_import.py`), giao diện web demo (`web.py`, `store.py`, `game.py`, `web_index.html`) | Chạy thử trực tiếp trên đề thật THPT 2025 & THPT Ngô Sĩ Liên, kiểm tra cắt 7/7 hình, sửa yêu cầu PvP/tự luyện và review từng thay đổi trước khi commit | Lê Thị Ly · Cao Phạm Tân Khải |
+| Prompt / thiết kế lời gọi mô hình | Claude / Antigravity | Gợi ý cấu trúc JSON output, luật cứng chống sửa đáp án nguồn và tiêu chí phân bậc NB/TH/VD/VDC cho Lượt 2 | Kiểm tra không cài ngầm câu thử vào prompt; đối chiếu kết quả Lượt 1 (22/25) → Lượt 2 (24/27) | Lê Thị Ly · Cao Phạm Tân Khải |
+| Đào data & tổng hợp bằng chứng | Antigravity | Viết script thu thập review công khai ẩn danh, gắn nhãn sơ bộ 120 review Google Play và viết script đếm `count_reviews.py`, `count_survey.py` | Thành viên kiểm tra bảng `evidence/reviews_labeled.csv`, trực tiếp tạo & phát Google Form thu 25 phiếu thật (`n = 20` lớp 12), xoá file `results-synthetic.csv` để chỉ dùng dữ liệu thật | Nguyễn Văn Lên · Hoàng Ngọc Hiệu |
+| Rà câu hỏi khảo sát | Antigravity | Rà bộ 9 câu hỏi hành vi Google Form tránh câu dẫn dắt | Đội trưởng trực tiếp dựng Google Form và gửi tới học sinh lớp 12 ngoài nhóm | Nguyễn Văn Lên |
+| Viết câu thử (`eval/benchmark.csv`) | Antigravity / Claude | Hỗ trợ soạn khung Q01–Q15 theo 4 lớp chỗ khó và chuyển chữ Q16–Q27 từ đề thi thật THPT 2025 mã 0101 | Kiểm tra toán học từng câu, đối chiếu bảng đáp án chính thức mã 0101 (Bộ GD&ĐT), ghi nguồn & giới hạn (0/27 câu có giáo viên kiểm nhãn mức) trong `data/DATA_CARD.md` | Cao Phạm Tân Khải |
+| Sinh data `synthetic` | Antigravity / Claude | Tạo 5 câu mẫu kiểm lọc trùng (`data/question_bank_seed.json`, seed `20261127`), đề mẫu demo (`data/demo/`), tài khoản demo (`codebase/seed_demo.py`) | Kiểm tay 5/5 câu seed, kiểm tay 7/7 câu đề mẫu (kể cả câu 5 cố tình sai đáp án), gắn nhãn rõ `synthetic` trong `data/DATA_CARD.md` | Cao Phạm Tân Khải · Lê Thị Ly |
+| Chấm cột `pass` | Claude | Chấm nháp cột `pass` cho `run-1.csv` và `run-2.csv` theo `pass_criterion` từng dòng | **2 thành viên (Lê Thị Ly & Hoàng Ngọc Hiệu) chấm chéo độc lập 5 câu tiêu biểu (`Q01, Q03, Q07, Q08, Q13`) → khớp 5/5 (100%) với nhau và khớp 5/5 với bản chấm của Claude**, ghi kết quả tại `eval/README.md` | Lê Thị Ly · Hoàng Ngọc Hiệu |
+| Slide, văn bản, rà soát rubric | Claude / Antigravity | Hỗ trợ rà soát checklist CP1–CP4, dàn trang HTML/PDF (`demo-slides.pdf`) và chuẩn hoá `spec.md`, `README.md`, `cost/cost-estimate.md` | Cả nhóm kiểm lại toàn bộ con số khớp file thật trong repo trước khi xuất PDF và phân công phần nói | Hoàng Ngọc Hiệu · Cả nhóm |
 
-**Không dùng AI để:** tạo người được phỏng vấn, trích dẫn, câu trả lời khảo sát; sửa kết quả các lượt đã chạy (`eval/run-*.csv`, `cost/simulate-*.csv`, `traces/`).
-
-
-## CP2 · 27/11/2026
-
-Codex soạn khung phân luồng, prompt, chuẩn đánh giá, bổ sung 7 câu từ OpenStax vào 13 tình huống thử hiện có. Codex rà một bài tự thuật công khai và ghi nguồn trong hồ sơ bằng chứng. Nhãn mức độ và đáp án đang chờ người kiểm độc lập.
+**Cam kết không dùng AI để:** tạo người được phỏng vấn, trích dẫn hay câu trả lời khảo sát thật (đã xoá bỏ file thử `results-synthetic.csv` và thay bằng 25 phiếu Google Form thật + 120 review Google Play thật); sửa kết quả các lượt đã chạy (`eval/run-1.csv`, `eval/run-2.csv`, `cost/simulate-1.csv`, `traces/`); sửa chuẩn "đạt" §7 hoặc `eval/metric_spec.yaml` sau CP2.

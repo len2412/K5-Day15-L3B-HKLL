@@ -1,151 +1,99 @@
-> Đây là khung repo nộp bài. Điền mọi chỗ `____`, giữ nguyên tên các mục. **Mục 0 xoá đi sau khi tạo repo xong.**
-> Giờ, mốc, luật, rubric: xem `README.md`, `02-guide.md`, `03-rubric.md` trong repo đề (bộ đề BTC phát).
+# HKLL — MathDuel: Chuẩn hoá & kiểm duyệt câu hỏi Toán THPT
 
-# [Tên nhóm] — [Tên lát cắt]
+**Thành viên, lớp, track:** Nhóm **HKLL** · Lớp **L3B** · Track **F (Làn khác)** — chi tiết xem [TEAMS.md](TEAMS.md).
 
-**Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
+**Lát cắt MỘT CÂU:** Khi một học sinh lớp 12 hoặc giáo viên nạp câu hỏi Toán đã số hoá (kèm đáp án nguồn) vào MathDuel để luyện đúng sức, hệ thống chạy **workflow cố định 5 bước** (kiểm cấu trúc & chống injection → lọc trùng → tra khung chủ đề Toán THPT → AI gắn chủ đề, mức NB/TH/VD/VDC + Elo khởi điểm và tự giải đối chiếu đáp án → cổng chặn rủi ro cứng bằng code chuyển câu không chắc / lệch đáp án / thiếu hình sang hàng chờ giáo viên duyệt), để chỉ câu đạt chuẩn mới vào ngân hàng trận xếp hạng.
 
-*Lát cắt = phần nhỏ nhất làm xong được trong hackathon: một người dùng · một việc · một quyết định AI · một kết quả.*
-
----
-
-## 0. Tạo repo nhóm từ khung này *(guide bước 1.0 — xoá mục này khi xong)*
-
-**Hai luật:** repo **mới, công khai (Public)** · tên `K5-Day15-<lớp>-<tên nhóm>`, vd `K5-Day15-L3A-StudyPulse` (tên nhóm viết liền, không dấu). Chép **nội dung bên trong** `starter-repo/` — `README.md`, `run.py` phải nằm ngay ở trang đầu repo.
-
-**(a) Không cần terminal — làm trên web GitHub**
-1. **New repository** → tên theo mẫu → **Public** → không tick thêm gì → tạo.
-2. Trên máy mở thư mục `starter-repo/`, **bật hiện file ẩn** (Mac Finder: `Cmd + Shift + .` · Windows: View → Show → Hidden items) để thấy `.gitignore`, `.env.example`.
-3. Trên repo vừa tạo: **Add file → Upload files** → **kéo thả** tất cả file và thư mục bên trong `starter-repo/` → **Commit changes**. Kéo thả mới giữ được thư mục con; lỗi vì nhiều file quá thì tải từng thư mục.
-4. Kiểm: có `.gitignore` chưa (hay thiếu nhất). Thiếu thì **Add file → Create new file**, tên `.gitignore`, dán nội dung từ máy.
-5. Từ giờ sửa file ngay trên web (biểu tượng bút chì → Commit). Phần code vẫn cần **một** người chạy được trên máy: trước mỗi lượt chạy tải **Code → Download ZIP** về thư mục mới (mang `.env` sang), chạy xong chỉ upload file kết quả và file vừa sửa; trong lúc đang chạy không ai sửa `eval/benchmark.csv` trên web.
-
-**(b) Dùng git**
-```bash
-git clone https://github.com/<tai-khoan>/K5-Day15-L3A-TenNhom.git
-cd K5-Day15-L3A-TenNhom
-cp -R ../duong-dan-toi/starter-repo/. .      # Windows PowerShell: Copy-Item -Recurse -Force ..\duong-dan-toi\starter-repo\* .
-git status                                   # không được có .env, data-btc/
-git add -A && git commit -m "Khung repo từ starter-repo" && git push
-```
-
-**Xong khi:** mở link repo bằng **cửa sổ ẩn danh** thấy được file (link nộp CP1) · đã mời thành viên (Settings → Collaborators) · đã điền `TEAMS.md` và `python run.py check` không báo gì ở phần "Kiểm TEAMS.md".
+- **Bằng chứng pain (2 nguồn độc lập đạt ngưỡng):** `24/120 (20,0%)` review Google Play nêu pain (`18/120 = 15,0%` sai đáp án / giải sai / lỗi đề) + khảo sát thật `n = 20` học sinh lớp 12 (`18/20 = 90%` từng bỏ dở đề; `18/20 = 90%` từng gặp đề sai đáp án / thiếu hình; `10/20 = 50%` gặp đề lệch sức) — xem [evidence/summary.md](evidence/summary.md).
+- **Đánh giá (chuẩn §7 chốt tại CP2: ≥ 85% tổng câu qua & 100% `tu_choi` bị chặn):** Lượt 1 **22/25 (88%)** → Lượt 2 **24/27 (89%)**, `tu_choi` **5/5 (100%)**, chấm chéo 2 thành viên khớp **5/5** — xem [eval/README.md](eval/README.md) & [eval/report.md](eval/report.md).
+- **Chi phí khi dùng thật (50 phiên mô phỏng, Claude Haiku 5.5):** **$0,00068 / task thành công** (~$0,035 / đề 22 câu gồm cả bước tách đề + hình; kịch bản cơ sở 300 người nạp: ~$50/tháng chỉ phần kiểm duyệt, ~$150/tháng gồm tách đề + hình; phía học sinh đấu PvP tốn **$0** chi phí AI) — xem [cost/cost-estimate.md](cost/cost-estimate.md).
+- **Slide & Video demo dự phòng:** [demo-slides.pdf](demo-slides.pdf) · Video demo: https://youtu.be/GBEMYg-OBIQ
 
 ---
-
-## Nhóm làm gì, khung làm gì
-
-| Nhóm quyết định và viết | Khung làm sẵn (không cần sửa) |
-|---|---|
-| Người dùng, pain, bằng chứng, impact (`evidence/`, `spec.md` §1–§2) | — |
-| Hình dạng giải pháp, công cụ, prompt, luồng (`spec.md` §4, `codebase/agent.py`, `tools.py`, `ai.py`) | Ghi mọi lần gọi model / công cụ vào trace, cộng token (`codebase/tracing.py`) |
-| Bộ câu thử, metric, chuẩn "đạt" (`eval/benchmark.csv`, `eval/metric_spec.yaml`, `spec.md` §7) | Kiểm đủ cột, đủ câu `kho` / `tu_choi`, đủ ≥1/3 câu từ người dùng / data thật (`run.py check`) |
-| Chấm cột `pass` theo metric spec | Chạy cả bộ một lệnh, có run ID, model, token từng câu (`run.py eval`) · tính % đạt (`run.py score`) |
-| Persona, số người dùng thật, giá model (`cost/personas.yaml`) | Sinh ~50 phiên, chạy thật qua bản chạy thử, tính chi phí / phiên, / task thành công, / tháng 3 kịch bản (`run.py simulate`) |
-
-*Ví dụ track A (ví dụ cỡ, không phải lời giải):* nhóm viết công cụ `search_lesson` tra bài pre-class đã đánh mã đoạn, luồng "tra đoạn → model trả lời kèm mã đoạn, không có thì nói không có", metric "mọi khẳng định có mã đoạn đúng", persona "ôn dồn trước kiểm tra". Khung chạy 25 câu thử ra `run-1.csv`, nhóm chấm `pass`, `score` in % đạt; `simulate` chạy 50 phiên ra chi phí / task thành công cho hai model.
 
 ## Chạy trong 3 phút
 
-Bộ khung cần **Python 3.10 trở lên** (Python 3.9 có sẵn trên macOS vẫn chạy được, chỉ in một dòng nhắc). **Không cần `pip install`.**
+Yêu cầu **Python 3.10 trở lên**. Bản dòng lệnh và bộ kiểm thử khung (`run.py`, `eval`, `simulate`) chỉ dùng thư viện chuẩn của Python, **không cần `pip install`**.
 
-**Bước 1 — Mở cửa sổ lệnh ngay trong thư mục repo**
+### 1. Tạo file `.env` để nối model thật
+```powershell
+copy .env.example .env      # macOS/Linux: cp .env.example .env
+```
+Điền 3 biến trong `.env` (file này nằm trong `.gitignore`, **không commit**):
+```env
+MODEL_PROVIDER=openrouter
+MODEL_NAME=anthropic/claude-haiku-5.5
+API_KEY=<OpenRouter API key của bạn>
+```
+*(Chưa điền `.env` thì bản dòng lệnh chạy ở chế độ giả `fake`, token = 0. Chi tiết: [docs/connect-model.md](docs/connect-model.md).)*
 
-| Windows (PowerShell) | macOS |
+### 2. Chạy bản dòng lệnh & kiểm thử khung
+```powershell
+python run.py                                      # chạy bản chạy thử dòng lệnh (nhập câu hỏi trực tiếp)
+python run.py check                                # kiểm TEAMS.md, eval/metric_spec.yaml, eval/benchmark.csv
+python run.py eval --try                           # thử nối model trên 3 câu đầu
+python run.py eval                                 # chạy trọn bộ 27 câu thử → eval/run-N.csv + traces/run-N.jsonl
+python run.py score eval/run-2.csv                 # tính % đạt lượt 2
+python run.py simulate --rate-from eval/run-2.csv  # mô phỏng chi phí 50 phiên → cost/simulate-N.csv
+```
+*(Hướng dẫn chạy test chi tiết từng nhánh kèm 4 câu mẫu copy-paste: [docs/huong-dan-chay-test.md](docs/huong-dan-chay-test.md).)*
+
+### 3. Chạy bản Web Demo đầy đủ (nạp đề PDF/DOCX, duyệt câu, test xếp hạng, PvP)
+```powershell
+python -m pip install -r requirements.txt   # tuỳ chọn: cài pymupdf để cắt hình từ đề PDF
+python codebase/seed_demo.py                # tạo tài khoản demo (2 giáo viên, 7 học sinh nhiều mức Elo)
+python codebase/web.py                      # mở http://localhost:8000
+```
+- Hướng dẫn kịch bản demo 2 phút & chi tiết web: [docs/demo.md](docs/demo.md)
+- Danh sách tài khoản & mật khẩu demo (`mathduel2026`): [docs/demo-accounts.md](docs/demo-accounts.md)
+
+### 4. Tái tạo số liệu bằng chứng pain
+```powershell
+python evidence/count_reviews.py          # đếm lại 120 review Google Play → 24/120 (20.0%)
+python evidence/survey/count_survey.py    # đếm lại khảo sát thật n=20 lớp 12 → 18/20 (90.0%)
+```
+
+---
+
+## Bản chạy thử — cấu trúc code
+
+| File | Vai trò |
 |---|---|
-| Mở thư mục repo bằng File Explorer → bấm vào thanh địa chỉ → gõ `powershell` → Enter | Mở **Terminal** (Cmd + Space, gõ "Terminal") → gõ `cd ` (có dấu cách) → kéo thả thư mục repo vào → Enter |
+| `codebase/agent.py` | `answer(text, attachments=None)` — workflow cố định 5 bước + cổng chặn rủi ro cứng khớp `spec.md` §4 |
+| `codebase/tools.py` | 4 công cụ `@tool`: `validate_question_structure`, `check_duplicate`, `lookup_curriculum`, `flag_for_review` |
+| `codebase/ai.py` | `call_model(system, user)` — gọi OpenRouter (`anthropic/claude-haiku-5.5`), đọc token thật từ `usage` |
+| `codebase/exam_import.py` | Tách đề `.pdf` / `.docx` (giữ ảnh Word, cắt hình PDF bằng PyMuPDF) rồi đẩy từng câu qua `agent.answer()` |
+| `codebase/web.py`, `web_index.html`, `store.py`, `game.py`, `solution.py`, `seed_demo.py` | Web demo đầy đủ quanh lõi AI: nạp đề, duyệt câu, test xếp hạng 10 câu thích ứng, PvP 1v1, tự luyện tập, lời giải & bảng xếp hạng |
 
-Gõ `dir` (Windows) hoặc `ls` (macOS / Linux): thấy `run.py` và `README.md` là đang đứng đúng chỗ.
-
-**Bước 2 — Kiểm Python và chạy thử**
-
-| Việc | Windows (PowerShell) | macOS / Linux |
-|---|---|---|
-| Kiểm Python | `python --version` (không được thì `py --version`) | `python3 --version` |
-| Chạy bản chạy thử (chế độ giả, chưa gọi model) | `python run.py` | `python3 run.py` |
-| Kiểm bộ câu thử | `python run.py check` | `python3 run.py check` |
-| Tạo file `.env` để nối model | `copy .env.example .env` | `cp .env.example .env` |
-
-- Windows: gõ `python` mà mở Microsoft Store hoặc báo không có lệnh → dùng `py`. Chưa có Python: cài từ python.org, **tick "Add python.exe to PATH"**, mở lại PowerShell.
-- macOS: báo `command not found: python` là bình thường → dùng `python3`.
-- `python run.py` in ra "[câu trả lời giả — chưa nối model] …" là khung chạy đúng. Nối model thật: [docs/connect-model.md](docs/connect-model.md).
-
-Trong README này lệnh viết là `python …`; máy nhóm cần `python3` hay `py` thì gõ thay.
-
-## Lệnh
-
-| Lệnh | Làm gì |
-|---|---|
-| `python run.py` | Chạy bản chạy thử (gõ đầu vào, nhận kết quả, kèm số lần gọi model / token) |
-| `python run.py check` | Kiểm `eval/benchmark.csv` (6 cột, số câu, `kho` / `tu_choi`, mã `source`, ô trống, dòng mẫu) `eval/metric_spec.yaml` (≥3 metric điền đủ) và `TEAMS.md` (đúng format để BTC quét). Chỉ cảnh báo, không sửa file |
-| `python run.py eval --try` | **Thử nối model:** chạy 3 câu đầu (`--try 5` = 5 câu) → `eval/run-try.csv`. Thấy "Nối model được" là xong. Không tính là một lượt |
-| `python run.py eval` | Chạy cả bộ qua `codebase/agent.py` → `eval/run-1.csv` (lần sau `run-2.csv`…) + `traces/run-1.jsonl`. Mỗi dòng có run ID, model, số lần gọi model / công cụ, token. Model còn giả → chỉ ghi `run-mock.csv`; mọi câu lỗi → `run-error.csv`; Ctrl+C → `run-stopped.csv` — đều **không** được đánh số |
-| `python run.py eval --fake` | Thử riêng bộ chạy, không gọi agent → `eval/run-fake.csv` |
-| `python run.py score eval/run-1.csv` | Sau khi điền cột `pass` (1 / 0): in % đạt tổng và theo `type`. Còn ô trống → "CHƯA CHẤM XONG", không in % |
-| `python run.py simulate --try` | Thử mô phỏng chi phí 10 phiên (làm trước CP3) → `cost/simulate-try.csv` |
-| `python run.py simulate` | Mô phỏng chi phí khi dùng thật theo `cost/personas.yaml` (≥50 phiên) → `cost/simulate-N.csv` + `cost/simulate-N-summary.md` |
-| `python run.py simulate --rate-from eval/run-2.csv` | Như trên, lấy tỉ lệ đạt từ đúng lượt chỉ định. Không ghi thì khung lấy lượt `run-N` mới nhất đã chấm, cùng model, và ghi rõ đã lấy lượt nào trong bản tóm tắt |
-
-Gói miễn phí báo hết lượt: thêm `--wait 4` sau `eval` hoặc `simulate` (nghỉ 4 giây giữa hai lượt gọi). Sửa CSV bằng Excel: *File → Save As → CSV UTF-8*; Google Sheets: *Tệp → Tải xuống → CSV*.
-
-**Lượt có lỗi kỹ thuật** (cột `error` có chữ): không sửa tay file đó, chạy lại thành lượt mới và ghi vào bảng các lượt ở `eval/README.md`. Không xoá file lượt nào.
-
-Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` trong `run.py` để `python run.py` vẫn chạy được bản chạy thử, và giữ `answer()` trong `codebase/agent.py` để `eval`, `simulate` chạy được.
-
-## Bản chạy thử — viết ở đâu
-
-| File | Viết gì | Bước guide |
-|---|---|---|
-| `codebase/agent.py` | `answer(text)` — luồng chính, đúng hình dạng ở `spec.md` §4. Khung có sẵn một workflow 2 bước *ví dụ* | 3.2 |
-| `codebase/tools.py` | Công cụ của bài toán, mỗi công cụ một hàm có `@tool` | 2.2, 3.2 |
-| `codebase/ai.py` | `call_model(system, user)` — chỗ duy nhất gọi model. Chưa điền `.env` thì chạy **chế độ giả** | 3.3 |
-
-- **Trước CP2:** để chế độ giả, công cụ trả dữ liệu giả — `python run.py` đi hết luồng là đủ.
-- **Trước CP3:** nối model thật theo [docs/connect-model.md](docs/connect-model.md), `eval --try` thấy token > 0 rồi mới `eval`.
-- Bộ chạy gửi **nguyên ô `input`** của câu thử vào `answer(text)`. Dữ liệu nền (bài học, thông báo, lịch…) để trong `data/`, đọc qua công cụ.
+---
 
 ## Phần nào thật, phần nào giả
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: ____ |
-|  |  |  |
+| Lời gọi AI ở quyết định trung tâm (`codebase/ai.py`, `agent.py`) | **Thật** | Model `anthropic/claude-haiku-5.5` qua OpenRouter; đo token thật từ API `usage` (chế độ `fake` vẫn giữ khi chưa có `.env`) |
+| Workflow kiểm cấu trúc, lọc trùng, tra khung Toán THPT (`data/curriculum_thpt.json`), tách & cắt hình PDF/DOCX | **Thật** | Chạy trực tiếp trên đề thật (thử với đề THPT 2025 mã 0101 và đề THPT Ngô Sĩ Liên cắt đúng 7/7 hình) |
+| Bằng chứng pain (`evidence/reviews_labeled.csv`, `evidence/survey/results.csv`) | **Thật** | 120 review công khai thật trên Google Play + 25 phiếu Google Form thật (lọc `n = 20` lớp 12), có script chạy lại |
+| Web demo (đăng nhập PBKDF2-SHA256, SQLite, duyệt câu, test xếp hạng, PvP, tự luyện) | **Thật (chạy cục bộ)** | Chạy thật trên `http://localhost:8000`; chưa triển khai public/HTTPS; trận PvP lưu trong RAM |
+| Ngân hàng seed lọc trùng (`data/question_bank_seed.json`), đề mẫu (`data/demo/`), tài khoản demo (`codebase/seed_demo.py`) | **Giả lập có seed (`synthetic`)** | Dùng để kiểm thử và demo nhanh, **không** tính là bằng chứng pain; chi tiết trong `data/DATA_CARD.md` |
+
+---
 
 ## Dùng AI vào việc gì
 
-2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
+Nhóm dùng coding agent (Claude / Codex / Antigravity) để hỗ trợ dựng khung workflow, giao diện web demo, script đếm bằng chứng, rà lỗi rubric và chạy nháp cột `pass`. Toàn bộ quyết định sản phẩm, chốt chuẩn "đạt" CP2, thu thập 120 review Google Play + 25 phiếu khảo sát thật, chấm chéo độc lập 5/5 output (Lê Thị Ly & Hoàng Ngọc Hiệu), kiểm tra toán học câu thử và rà soát slide/code trước khi commit đều do thành viên nhóm thực hiện và chịu trách nhiệm. Chi tiết xem [docs/ai-usage.md](docs/ai-usage.md) và [AGENTS.md](AGENTS.md).
 
-____
-
-## File mẫu — điền ở bước nào
-
-| File | Điền ở bước guide | Mốc |
-|---|---|---|
-| `TEAMS.md` | 1.0 | CP1 · **đúng format**, BTC quét khi chấm |
-| `canvas.md` | 1.4 | CP1, cập nhật CP2 |
-| `evidence/hypothesis.md` | 1.1 | trước khi tìm bằng chứng |
-| `evidence/data-mining.md` · `evidence/interviews/TEMPLATE.md` → `P1.md`… · `evidence/survey/TEMPLATE.md` | 1.2 | bắt đầu sau Zoom, xong CP3 |
-| `evidence/summary.md` | 1.2 | CP3 |
-| `spec.md` | §0–§2: 1.1–1.3 · §3–§5: 2.1–2.3 · §7: 2.4 · §8: 4.2 · §10: suốt | §7 chốt CP2 · §0–§7 CP3 · đủ CP4 |
-| `data/DATA_CARD.md` | 2.4 | bản đầu CP2 |
-| `eval/benchmark.csv` · `eval/metric_spec.yaml` | 2.4 | ≥10 câu + metric chốt CP2 · 20–30 câu CP3 |
-| `codebase/` | 3.2, 3.3 | khung CP2 · AI thật CP3 |
-| `eval/report.md` · `eval/README.md` | 4.1 (README mục 1–4 từ 2.4) | CP4 |
-| `cost/personas.yaml` · `cost/cost-estimate.md` | 4.2 | thử 10 phiên CP3 · đủ CP4 |
-| `validation/log.md` *(bonus)* | 4.3 | CP4 |
-| `slides/outline.md` → `demo-slides.pdf` | 5.1 | CP4 |
-| `reflection/TEMPLATE.md` → `reflection/<ten>.md` | 5.3 | 23:59 Thứ Bảy 28/11 |
-| `AGENTS.md` · `docs/ai-usage.md` | khi dùng coding agent / AI | suốt |
+---
 
 ## Bảy hạng mục bắt buộc — nằm ở file nào
 
 | # | Hạng mục | File |
 |---|---|---|
-| 1 | Bằng chứng pain | `evidence/` (tổng hợp ở `evidence/summary.md`) |
-| 2 | Impact có số | `spec.md` §2 |
-| 3 | Thiết kế giải pháp | `spec.md` §4 |
-| 4 | Bản chạy thử làm trọn lát cắt | `codebase/` · lệnh ở mục "Lệnh" |
-| 5 | Định nghĩa "tốt" + bộ câu thử | `data/DATA_CARD.md` · `eval/` |
-| 6 | Mô phỏng chi phí khi dùng thật | `cost/` |
-| 7 | Slide + demo + video dự phòng | `demo-slides.pdf` ở thư mục gốc · link video: ____ |
-| + | *Bonus:* người dùng thử | `validation/log.md` |
+| 1 | Bằng chứng pain (2 nguồn đạt ngưỡng + 13 trích dẫn) | [evidence/summary.md](evidence/summary.md) · [evidence/data-mining.md](evidence/data-mining.md) · [evidence/survey/results.csv](evidence/survey/results.csv) |
+| 2 | Impact có số | [spec.md](spec.md) §2 |
+| 3 | Thiết kế giải pháp AI | [spec.md](spec.md) §4–§6 |
+| 4 | Bản chạy thử làm trọn lát cắt (CLI + Web Demo) | [codebase/](codebase/) · hướng dẫn chạy ở mục "Chạy trong 3 phút" |
+| 5 | Định nghĩa "tốt" + bộ 27 câu thử + Lượt 1 → Lượt 2 | [data/DATA_CARD.md](data/DATA_CARD.md) · [eval/metric_spec.yaml](eval/metric_spec.yaml) · [eval/benchmark.csv](eval/benchmark.csv) · [eval/report.md](eval/report.md) · [eval/README.md](eval/README.md) |
+| 6 | Mô phỏng chi phí khi dùng thật (50 phiên, 3 kịch bản, 2 model) | [cost/personas.yaml](cost/personas.yaml) · [cost/simulate-1.csv](cost/simulate-1.csv) · [cost/cost-estimate.md](cost/cost-estimate.md) |
+| 7 | Slide PDF + demo + video dự phòng | [demo-slides.pdf](demo-slides.pdf) · Video dự phòng: https://youtu.be/GBEMYg-OBIQ |
+| + | *Bonus:* người dùng thử | [validation/log.md](validation/log.md) |

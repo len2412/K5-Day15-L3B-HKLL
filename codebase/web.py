@@ -35,6 +35,7 @@ from agent import answer  # noqa: E402
 from exam_import import extract_questions  # noqa: E402
 import game  # noqa: E402
 import store  # noqa: E402
+import solution  # noqa: E402
 
 PORT = int(os.environ.get("PORT", "8000"))
 MAX_BYTES = 15 * 1024 * 1024
@@ -125,6 +126,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/bank":
             return self._api(lambda: (self._user("teacher"), {"stats": store.bank_stats(),
                                                                 "questions": store.list_questions()})[1])
+        if path.startswith("/api/solution/"):
+            qid = int(path.rsplit("/", 1)[-1])
+            return self._api(lambda: solution.get_solution(qid, self._user()))
         if path == "/api/matches":
             return self._api(lambda: store.recent_matches(self._user("student")["id"]))
         if path == "/api/review/count":

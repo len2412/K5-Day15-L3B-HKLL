@@ -13,7 +13,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.environ.get("MATHDUEL_DB", os.path.join(ROOT, "data", "mathduel.db"))
-FIG_DIR = os.path.join(ROOT, "data", "bank_figs")
+FIG_DIR = os.environ.get("MATHDUEL_FIGS", os.path.join(ROOT, "data", "bank_figs"))
 LOCK = threading.RLock()
 
 SCHEMA = """
@@ -55,6 +55,10 @@ def conn():
             if cols and "username" not in cols:  # bảng users bản cũ (chỉ có tên, không mật khẩu): bỏ, tạo lại
                 _conn.execute("DROP TABLE users")
             _conn.executescript(SCHEMA)
+            qcols = [r[1] for r in _conn.execute("PRAGMA table_info(questions)")]
+            for col in ("loi_giai", "loi_giai_ai"):  # lời giải trong đề / lời giải AI (sinh khi học sinh bấm xem, lưu lại)
+                if col not in qcols:
+                    _conn.execute("ALTER TABLE questions ADD COLUMN %s TEXT" % col)
             _conn.commit()
         return _conn
 
@@ -154,7 +158,7 @@ def save_match(m):
     r = m["result"]
     names = {}
     for p in m["players"]:
-        names[str(p)] = "Máy (bot)" if p == "bot" else get_user(int(p))["name"]
+        names[str(p)] = (m.get("bot_name") or "Máy (bot)") if p == "bot" else get_user(int(p))["name"]
     p1, p2 = [str(p) for p in m["players"]]
     q("INSERT OR REPLACE INTO matches(id, created, p1, p2, p1_name, p2_name, points, winner, elo, n_questions) VALUES (?,?,?,?,?,?,?,?,?,?)",
       (m["id"], time.time(), int(p1), p2, names[p1], names[p2], json.dumps(r["points"]), r["winner"],
@@ -201,13 +205,14 @@ def save_checked(source, raw_q, result, figures, uploader=""):
     now = time.time()
     elo = result.get("elo") or {"NB": 950, "TH": 1250, "VD": 1550, "VDC": 1850}.get(result.get("level"), 1250)
     qid = q("""INSERT INTO questions(source, so_cau, phan, de, phuong_an, dap_an, line, topic_code, level, elo, elo_ai,
-               status, flag_reason, ai_answer, confidence, n_figs, reviewed_by, created, updated)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               status, flag_reason, ai_answer, confidence, n_figs, reviewed_by, created, updated, loi_giai)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (source, raw_q.get("so_cau"), raw_q.get("phan"), raw_q.get("de"),
              json.dumps(raw_q.get("phuong_an") or {}, ensure_ascii=False), raw_q.get("dap_an"), line,
              result.get("topic_code"), result.get("level"), float(elo), float(elo), status,
              result.get("flag_reason", ""), str(result.get("ai_answer") or "")[:500], result.get("confidence"),
-             len(figures or []), "AI" if status == "approved" else "", now, now), commit=True)
+             len(figures or []), "AI" if status == "approved" else "", now, now,
+             (raw_q.get("loi_giai") or "").strip() or None), commit=True)
     os.makedirs(FIG_DIR, exist_ok=True)
     for k, png in enumerate(figures or []):
         with open(os.path.join(FIG_DIR, "%d_%d.png" % (qid, k)), "wb") as f:
@@ -263,6 +268,14 @@ def review(qid, action, teacher, topic_code=None, level=None, dap_an=None, elo=N
     sets = ", ".join("%s=?" % k for k in fields)
     q("UPDATE questions SET %s WHERE id=?" % sets, tuple(fields.values()) + (qid,), commit=True)
     return public_question(question_row(qid), with_answer=True)
+
+
+def has_answered(uid, qid):
+    return bool(q("SELECT 1 FROM answers WHERE user_id=? AND question_id=? LIMIT 1", (uid, qid), one=True))
+
+
+def save_ai_solution(qid, text):
+    q("UPDATE questions SET loi_giai_ai=? WHERE id=?", (text, qid), commit=True)
 
 
 def bank_stats():

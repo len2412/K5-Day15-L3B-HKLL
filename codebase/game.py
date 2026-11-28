@@ -26,6 +26,11 @@ FAST_SECONDS = 3
 ELO_WINDOW = 100          # chỉ ghép người lệch tối đa ±100 Elo
 BOT_AFTER_SECONDS = 30   # chờ quá lâu thì tự ghép với máy cùng Elo
 PRACTICE_N = 10
+# Theo quyết định của nhóm (27–28/11): máy ghép sau 30 giây hiện như một người chơi bình thường (tên + Elo),
+# không báo là máy. Đổi BOT_DISCLOSE = True để hiện rõ "Máy (bot)".
+BOT_DISCLOSE = False
+BOT_NAMES = ["Minh Khang", "Bảo Ngọc", "Gia Huy", "Thu Trang", "Đức Anh", "Khánh Linh", "Quốc Bảo", "Hà My",
+             "Tuấn Kiệt", "Phương Anh", "Hoàng Nam", "Ngọc Hân", "Thành Đạt", "Minh Thư", "Trung Hiếu", "Lan Chi"]
 PRACTICE_SECONDS = 15 * 60
 
 
@@ -70,6 +75,11 @@ def grade(row, answer):
 
 # ---------------------------------------------------------------- test xếp hạng
 PLACEMENTS = {}
+UNLOCKED = {}  # uid → câu đã xem được lời giải (trận / bài luyện đã kết thúc, kể cả câu bỏ trống)
+
+
+def unlock(uid, qids):
+    UNLOCKED.setdefault(uid, set()).update(qids)
 
 
 def _pick(target, exclude, last_topic=None):
@@ -155,6 +165,7 @@ def _new_match(p1, p2, bot=False):
         raise ValueError("Ngân hàng cần ít nhất 3 câu đã duyệt để mở trận.")
     mid = uuid.uuid4().hex[:10]
     m = {"id": mid, "players": [p1, "bot" if bot else p2], "bot_elo": opp_elo if bot else None,
+         "bot_name": ("Máy (bot)" if BOT_DISCLOSE else random.choice(BOT_NAMES)) if bot else None,
          "qids": [r["id"] for r in qs], "start": time.time() + 3, "limit": PVP_SECONDS,
          "answers": {str(p1): {}, ("bot" if bot else str(p2)): {}}, "done": {}, "result": None}
     if bot:  # máy trả lời theo xác suất Elo, mỗi câu 8–30 giây
@@ -204,9 +215,8 @@ def _try_pair(uid):
         waited = now - QUEUE[uid]
         if waited >= BOT_AFTER_SECONDS:  # không có ai ±100 sau 30 giây → tự ghép với máy cùng Elo
             QUEUE.pop(uid, None)
-            return {"match_id": _new_match(uid, None, bot=True)["id"], "bot": True}
-        return {"waiting": True, "seconds": round(waited), "window": ELO_WINDOW,
-                "bot_in": round(BOT_AFTER_SECONDS - waited)}
+            return {"match_id": _new_match(uid, None, bot=True)["id"]}
+        return {"waiting": True, "seconds": round(waited), "window": ELO_WINDOW}
     QUEUE.pop(uid, None)
     QUEUE.pop(best[0], None)
     return {"match_id": _new_match(uid, best[0])["id"]}
@@ -251,7 +261,7 @@ def match_state(mid, uid):
             "questions": [store.public_question(store.question_row(q)) for q in m["qids"]] if now >= m["start"] else [],
             "my_answered": sorted(int(k) for k in m["answers"][me]),
             "opp_answered": len(_progress(m, opp, now)),
-            "opponent": {"name": "Máy (bot)", "elo": round(m["bot_elo"])} if opp == "bot"
+            "opponent": {"name": m["bot_name"], "elo": round(m["bot_elo"])} if opp == "bot"
                         else {"name": opp_user["name"], "elo": round(opp_user["elo"])},
             "i_done": me in m["done"], "result": m["result"],
         }
@@ -331,9 +341,12 @@ def _maybe_finish(m):
     review = []
     for i, qid in enumerate(m["qids"]):
         row = store.question_row(qid)
-        review.append({"index": i + 1, "phan": row["phan"], "dap_an": row["dap_an"], "topic_code": row["topic_code"],
+        review.append({"index": i + 1, "qid": qid, "phan": row["phan"], "dap_an": row["dap_an"], "topic_code": row["topic_code"],
                        "points": {p: m["answers"][p].get(str(i), {}).get("points", 0) for p in pids},
                        "max": MAX_POINTS.get(row["phan"], 0.25), "ai_answer": row["ai_answer"]})
+    for p in pids:
+        if p != "bot":
+            unlock(int(p), m["qids"])
     m["result"] = {"winner": winner, "points": tot, "time": tim, "elo": changes, "review": review,
                    "reason": "hết giờ" if timeout else "cả hai đã nộp bài"}
     store.save_match(m)
@@ -418,8 +431,9 @@ def _practice_finish(s, reason):
         t = row["topic_code"] or "?"
         got, cnt = topics.get(t, (0.0, 0.0))
         topics[t] = (got + pts, cnt + mx)
-        review.append({"index": i + 1, "phan": row["phan"], "topic_code": t, "points": pts, "max": mx,
+        review.append({"index": i + 1, "qid": qid, "phan": row["phan"], "topic_code": t, "points": pts, "max": mx,
                        "answered": a is not None, "your": a["answer"] if a else None, "correct": key})
+    unlock(s["uid"], s["qids"])
     weak = sorted(topics.items(), key=lambda kv: kv[1][0] / kv[1][1] if kv[1][1] else 1)
     s["result"] = {"points": round(total, 2), "max": round(maxp, 2), "scale10": round(total / maxp * 10, 1) if maxp else 0,
                    "time": round(min(time.time() - s["start"], s["limit"])), "reason": reason, "review": review,

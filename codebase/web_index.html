@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathDuel · Đấu Toán 1v1</title>
+<title>MathDuel · Toán PvP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f4f5fb; --card: #ffffff; --ink: #161a2e; --ink2: #3b4160; --muted: #6b7190; --line: #e6e8f2;
-    --brand: #4f46e5; --brand2: #7c3aed; --brand-soft: #eef0ff;
+    --brand: #1e3a8a; --brand2: #2563eb; --brand-soft: #e8eefb;
     --ok: #059669; --ok-soft: #e6f7f0; --warn: #b45309; --warn-soft: #fff5e6; --bad: #e11d48; --bad-soft: #ffecef;
     --sky: #0284c7; --sky-soft: #e7f4fc;
     --r: 16px; --shadow: 0 1px 2px rgba(22,26,46,.04), 0 8px 24px rgba(22,26,46,.06);
@@ -24,25 +24,25 @@
   /* ---------- nút & ô nhập ---------- */
   .btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 9px 16px; font-weight: 600; cursor: pointer; transition: .15s; display: inline-flex; align-items: center; gap: 8px; }
   .btn:hover { border-color: #c9cde3; transform: translateY(-1px); }
-  .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand2)); color: #fff; border: 0; box-shadow: 0 6px 18px rgba(79,70,229,.28); }
+  .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand2)); color: #fff; border: 0; box-shadow: 0 6px 18px rgba(30,58,138,.28); }
   .btn.ok { background: var(--ok); color: #fff; border: 0; } .btn.bad { color: var(--bad); border-color: #f6c3cd; }
   .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
   .btn.lg { padding: 13px 22px; font-size: 16px; border-radius: 14px; }
   .btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
   .input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px; background: #fff; outline: none; transition: .15s; }
-  .input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(79,70,229,.12); }
+  .input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(30,58,138,.12); }
   label.f { display: block; font-size: 13px; font-weight: 600; color: var(--ink2); margin: 12px 0 6px; }
   select.input { padding: 9px 12px; }
 
   /* ---------- đăng nhập ---------- */
   .auth { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
-  .hero { background: radial-gradient(1200px 600px at -10% -20%, #8b5cf6 0%, transparent 60%), linear-gradient(160deg, #312e81, #4f46e5 55%, #7c3aed); color: #fff; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .hero { background: radial-gradient(1200px 600px at -10% -20%, #2563eb 0%, transparent 60%), linear-gradient(160deg, #0a1631, #1e3a8a 55%, #2563eb); color: #fff; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
   .hero h1 { font-size: 44px; line-height: 1.1; margin: 28px 0 14px; letter-spacing: -1px; }
-  .hero p { color: #dcdcff; font-size: 17px; max-width: 470px; }
+  .hero p { color: #c9d6f2; font-size: 17px; max-width: 470px; }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.3px; }
   .logo .mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(255,255,255,.16); font-size: 20px; }
   .feat { display: grid; gap: 14px; margin-top: 30px; }
-  .feat div { display: flex; gap: 12px; align-items: flex-start; color: #ececff; }
+  .feat div { display: flex; gap: 12px; align-items: flex-start; color: #dbe4f5; }
   .feat b { color: #fff; }
   .feat .ic { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; }
   .duelart { display: flex; gap: 14px; align-items: center; margin-top: 34px; }
@@ -82,7 +82,7 @@
   .av.lg { width: 64px; height: 64px; border-radius: 18px; font-size: 22px; }
   .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #eef0f6; color: var(--ink2); }
   .t-ok { background: var(--ok-soft); color: var(--ok); } .t-warn { background: var(--warn-soft); color: var(--warn); } .t-bad { background: var(--bad-soft); color: var(--bad); }
-  .t-brand { background: var(--brand-soft); color: var(--brand); } .t-sky { background: var(--sky-soft); color: var(--sky); } .t-fig { background: #f3ecff; color: #7c3aed; }
+  .t-brand { background: var(--brand-soft); color: var(--brand); } .t-sky { background: var(--sky-soft); color: var(--sky); } .t-fig { background: #f3ecff; color: #2563eb; }
   .stat { padding: 18px; } .stat .v { font-size: 30px; font-weight: 800; letter-spacing: -1px; } .stat .l { color: var(--muted); font-size: 13px; }
   .spin { display: inline-block; width: 15px; height: 15px; border: 2px solid #cdd1e6; border-top-color: var(--brand); border-radius: 50%; animation: sp .8s linear infinite; vertical-align: -3px; }
   @keyframes sp { to { transform: rotate(360deg); } }
@@ -90,9 +90,9 @@
   .tbl td { padding: 11px 10px; border-bottom: 1px solid #f0f1f7; vertical-align: middle; } .tbl tr.me td { background: var(--brand-soft); }
 
   /* ---------- học sinh ---------- */
-  .elohero { background: linear-gradient(135deg, #312e81, #4f46e5 60%, #7c3aed); color: #fff; border: 0; position: relative; overflow: hidden; }
+  .elohero { background: linear-gradient(135deg, #0a1631, #1e3a8a 60%, #2563eb); color: #fff; border: 0; position: relative; overflow: hidden; }
   .elohero .big { font-size: 64px; font-weight: 800; letter-spacing: -2px; line-height: 1; margin: 10px 0 6px; }
-  .elohero .muted { color: #d6d6ff; }
+  .elohero .muted { color: #c9d6f2; }
   .elohero::after { content: "∑"; position: absolute; right: 18px; bottom: -40px; font-size: 220px; color: rgba(255,255,255,.07); font-weight: 800; }
   .tier { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
   .progress { height: 8px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; } .progress i { display: block; height: 100%; background: #fde68a; border-radius: 99px; }
@@ -109,7 +109,7 @@
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .opt { display: flex; gap: 12px; align-items: center; text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 13px 14px; cursor: pointer; font-size: 15.5px; transition: .12s; color: var(--ink); }
   .opt .k { width: 30px; height: 30px; border-radius: 9px; background: #eef0f6; display: grid; place-items: center; font-weight: 800; flex: none; }
-  .opt:hover { border-color: #b8bdf3; } .opt.sel { border-color: var(--brand); background: var(--brand-soft); } .opt.sel .k { background: var(--brand); color: #fff; }
+  .opt:hover { border-color: #a9bde6; } .opt.sel { border-color: var(--brand); background: var(--brand-soft); } .opt.sel .k { background: var(--brand); color: #fff; }
   .opt.right { border-color: var(--ok); background: var(--ok-soft); } .opt.right .k { background: var(--ok); color: #fff; }
   .opt.wrong { border-color: var(--bad); background: var(--bad-soft); } .opt.wrong .k { background: var(--bad); color: #fff; }
   .opt:disabled { cursor: default; }
@@ -130,7 +130,7 @@
   .pside .pb { flex: 1; } .pside .bar i { background: linear-gradient(90deg, var(--brand), var(--brand2)); } .pside.r .bar i { background: linear-gradient(90deg, #f59e0b, #ef4444); margin-left: auto; }
   .clock { font-size: 30px; font-weight: 800; letter-spacing: -1px; padding: 6px 18px; border-radius: 14px; background: #f4f5fb; font-variant-numeric: tabular-nums; } .clock.low { color: var(--bad); background: var(--bad-soft); }
   .qnav { display: flex; gap: 8px; } .qnav button { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-weight: 700; cursor: pointer; }
-  .qnav button.done { background: var(--ok-soft); border-color: #a7e3c8; color: var(--ok); } .qnav button.cur { border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
+  .qnav button.done { background: var(--ok-soft); border-color: #a7e3c8; color: var(--ok); } .qnav button.cur { border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 3px rgba(30,58,138,.15); }
   .banner { text-align: center; padding: 34px; border: 0; color: #fff; }
   .banner.win { background: linear-gradient(135deg, #047857, #10b981); } .banner.loss { background: linear-gradient(135deg, #9f1239, #e11d48); } .banner.draw { background: linear-gradient(135deg, #334155, #64748b); }
   .banner .t { font-size: 46px; font-weight: 800; letter-spacing: -1px; } .banner .s { opacity: .9; }
@@ -140,11 +140,14 @@
   .pod.p1 { padding-top: 26px; border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb, #fff); }
 
   /* ---------- giáo viên ---------- */
-  .drop { border: 2px dashed #c4c9e4; border-radius: 18px; background: linear-gradient(180deg, #fbfbff, #f6f7ff); padding: 38px; text-align: center; cursor: pointer; transition: .15s; }
+  .drop { border: 2px dashed #b9c6e0; border-radius: 18px; background: linear-gradient(180deg, #fafcff, #f3f6fc); padding: 38px; text-align: center; cursor: pointer; transition: .15s; }
   .drop.over { border-color: var(--brand); background: var(--brand-soft); }
   .drop .ic { font-size: 36px; } .drop strong { display: block; font-size: 17px; margin: 6px 0 2px; }
   .reason { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 14px; background: var(--warn-soft); color: #7c3f00; }
   .reason.ok { background: var(--ok-soft); color: #065f46; }
+  .sol { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #f4f7fd; border: 1px solid #dbe4f5; white-space: pre-wrap; font-size: 15px; line-height: 1.6; text-align: left; }
+  .sol .src { font-size: 12.5px; font-weight: 700; color: var(--brand); margin-bottom: 4px; }
+  .btn.sm { padding: 5px 10px; font-size: 13px; border-radius: 9px; }
   .kv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 18px; margin-top: 12px; font-size: 14px; } .kv .k { color: var(--muted); font-size: 12.5px; }
 
   @media (max-width: 900px) {
@@ -194,7 +197,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const topicName = (c) => TOPICS[c] || c || "—";
 const tier = (e) => TIERS.filter((t) => e >= t[0]).pop();
 const tierTag = (e) => { const t = tier(e); return `<span class="tier" style="color:${t[2]};background:${t[3]}">◆ ${t[1]}</span>`; };
-const COLORS = ["#4f46e5", "#7c3aed", "#db2777", "#0891b2", "#059669", "#d97706", "#2563eb", "#9333ea"];
+const COLORS = ["#1e3a8a", "#2563eb", "#db2777", "#0891b2", "#059669", "#d97706", "#2563eb", "#9333ea"];
 const avatar = (name, cls = "") => { const n = (name || "?").trim().split(/\s+/); const ini = (n[n.length - 1][0] || "?").toUpperCase();
   let h = 0; for (const c of name || "") h = (h * 31 + c.charCodeAt(0)) >>> 0; return `<div class="av ${cls}" style="background:${COLORS[h % COLORS.length]}">${esc(ini)}</div>`; };
 const fmtTime = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -221,7 +224,7 @@ function authPage(mode = "login") {
     <section class="hero">
       <div class="logo"><div class="mark">∑</div>MathDuel</div>
       <div>
-        <h1>Đấu Toán 1v1.<br>Luyện đúng sức, trúng chỗ hổng.</h1>
+        <h1>Toán PvP<br>cho học sinh lớp 12</h1>
         <p>Ngân hàng câu luyện thi THPT môn Toán được AI gắn chủ đề, mức độ và Elo, kiểm đáp án trước khi vào trận xếp hạng.</p>
         <div class="feat">
           <div><div class="ic">🎯</div><span><b>Test xếp hạng 10 câu</b> — biết ngay Elo và chủ đề mình yếu.</span></div>
@@ -321,6 +324,22 @@ function markResult(el, q, res) {
   if (q.phan === "trac_nghiem") el.querySelectorAll(".opt").forEach((b) => { if (b.dataset.k === res.correct) b.classList.add("right"); else if (b.classList.contains("sel")) b.classList.add("wrong"); });
 }
 
+/* ---------- lời giải: học sinh chọn câu muốn xem ---------- */
+const solBtn = (qid) => `<button class="btn sm" data-sol="${qid}">💡 Xem lời giải</button>`;
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-sol]"); if (!b) return;
+  e.stopPropagation();
+  const qid = b.dataset.sol, row = b.closest("tr"), id = "sol" + qid;
+  const old = document.getElementById(id); if (old) { old.remove(); b.textContent = "💡 Xem lời giải"; return; }
+  b.disabled = true; b.innerHTML = '<span class="spin"></span> Đang lấy lời giải…';
+  let html;
+  try { const r = await api("/api/solution/" + qid); html = `<div class="src">${r.source === "de" ? "📄 Lời giải trong đề" : "🤖 Lời giải do AI viết (bám đáp án đã duyệt)"}</div>${esc(r.text)}`; }
+  catch (err) { html = `<div class="src">Chưa xem được</div>${esc(err.message)}`; }
+  b.disabled = false; b.textContent = "Ẩn lời giải";
+  if (row) { const tr = document.createElement("tr"); tr.id = id; tr.innerHTML = `<td colspan="${row.children.length}"><div class="sol">${html}</div></td>`; row.after(tr); }
+  else { const d = document.createElement("div"); d.id = id; d.className = "sol"; d.innerHTML = html; b.parentElement.after(d); }
+});
+
 /* ================================================================ HỌC SINH */
 async function home() {
   const el = $("#app");
@@ -369,6 +388,7 @@ async function placement() {
       const r = await api("/api/placement/answer", { sid, qid: s.question.id, answer: a });
       markResult(box, s.question, r); $("#est").textContent = r.elo_now;
       const b = document.createElement("button"); b.className = "btn primary"; b.textContent = r.done ? "Xem kết quả →" : "Câu tiếp →";
+      $(".qfoot", box).insertAdjacentHTML("beforeend", solBtn(s.question.id));
       $(".qfoot", box).appendChild(b); b.focus();
       b.onclick = () => (r.done ? done(r) : step(sid, r));
     });
@@ -387,26 +407,23 @@ async function pvp() {
   const el = $("#app");
   if (!ME.placed) { el.innerHTML = head("Đấu PvP", "") + `<div class="card"><p>Em cần làm test xếp hạng trước để có Elo ghép trận.</p><button class="btn primary" onclick="go('placement')">🎯 Làm test</button></div>`; return; }
   el.innerHTML = head("Đấu PvP", "6 câu · 8 phút · tính điểm như đề thi 2025 · bằng điểm thì ai nộp nhanh hơn thắng") +
-    `<div class="lobby"><div class="card mode" id="human"><div class="ic" style="background:var(--brand-soft)">⚔️</div><h3>Tìm đối thủ xếp hạng</h3>
-       <p class="muted">Chỉ ghép với học sinh lệch tối đa <b>±100 Elo</b> so với em (${Math.round(ME.elo) - 100}–${Math.round(ME.elo) + 100}). Sau 30 giây chưa có ai, hệ thống tự ghép em với máy cùng Elo. Kết quả tính vào Elo.</p><span class="tag t-brand">Xếp hạng</span></div>
-     <div class="card mode" id="prac"><div class="ic" style="background:#fff5e6">📘</div><h3>Tự luyện tập</h3>
-       <p class="muted">10 câu quanh Elo của em hoặc theo chủ đề em chọn, làm trong 15 phút, chấm điểm và xem lại đáp án. Không tính Elo.</p><span class="tag t-warn">Không tính Elo</span></div></div>
+    `<div class="card mode" id="human" style="max-width:640px"><div class="ic" style="background:var(--brand-soft)">⚔️</div><h3>Tìm đối thủ xếp hạng</h3>
+       <p class="muted">Ghép với đối thủ lệch tối đa <b>±100 Elo</b> so với em (${Math.round(ME.elo) - 100}–${Math.round(ME.elo) + 100}). Kết quả tính vào Elo và bảng xếp hạng.</p><span class="tag t-brand">Xếp hạng</span></div>
     <div class="err" id="qerr"></div><div id="wait"></div>`;
   const start = async (mode) => {
     try {
       const r = await api("/api/pvp/queue", { mode });
       if (r.match_id) return match(r.match_id);
       el.innerHTML = head("Đấu PvP", "") + `<div class="card search"><div class="pulse">⚔️</div><h2 style="margin:0">Đang tìm đối thủ…</h2>
-        <p class="muted">Khoảng Elo ${Math.round(ME.elo) - 100}–${Math.round(ME.elo) + 100}</p><p id="ws" style="font-weight:600">Sau 30 giây chưa có ai sẽ ghép với máy cùng Elo</p>
-        <p class="muted">Muốn thử người với người: mở cửa sổ ẩn danh, đăng nhập học sinh gần Elo (vd hs.chi và hs.dung) rồi cùng bấm "Tìm đối thủ".</p><button class="btn" id="cancel">Huỷ tìm trận</button></div>`;
+        <p class="muted">Khoảng Elo ${Math.round(ME.elo) - 100}–${Math.round(ME.elo) + 100}</p><p id="ws" style="font-weight:600">Đang tìm…</p><button class="btn" id="cancel">Huỷ tìm trận</button></div>`;
       $("#cancel").onclick = async () => { clearTimers(); await api("/api/pvp/leave", {}); pvp(); };
       TIMERS.push(setInterval(async () => {
         const p = await api("/api/pvp/poll");
-        if (p.match_id) { clearTimers(); match(p.match_id); } else if (p.waiting) $("#ws").textContent = `Đã chờ ${p.seconds}s · ghép với máy sau ${p.bot_in}s nếu chưa có ai`;
+        if (p.match_id) { clearTimers(); match(p.match_id); } else if (p.waiting) $("#ws").textContent = `Đã chờ ${p.seconds}s`;
       }, 1500));
     } catch (e) { $("#qerr").textContent = e.message; }
   };
-  $("#human").onclick = () => start("human"); $("#prac").onclick = () => go("practice");
+  $("#human").onclick = () => start("human");
 }
 
 async function match(mid) {
@@ -415,8 +432,8 @@ async function match(mid) {
   let st = await api("/api/pvp/match/" + mid), cur = 0;
   el.innerHTML = `<div class="card vsbar">
       <div class="pside">${avatar(ME.name, "lg")}<div class="pb"><b>${esc(ME.name)}</b><div class="muted">${tier(ME.elo)[1]} · ${Math.round(ME.elo)}</div><div class="bar" style="margin-top:8px"><i id="myb" style="width:0"></i></div></div></div>
-      <div style="text-align:center"><div class="clock" id="clock">--:--</div><div class="muted" style="margin-top:4px">${st.opponent.name.includes("bot") ? "Không có ai ±100 Elo · đấu với máy" : "VS"}</div></div>
-      <div class="pside r">${st.opponent.name.includes("bot") ? '<div class="av lg" style="background:#0f172a">🤖</div>' : avatar(st.opponent.name, "lg")}<div class="pb"><b>${esc(st.opponent.name)}</b><div class="muted">${tier(st.opponent.elo)[1]} · ${st.opponent.elo}</div><div class="bar" style="margin-top:8px"><i id="opb" style="width:0"></i></div></div></div></div>
+      <div style="text-align:center"><div class="clock" id="clock">--:--</div><div class="muted" style="margin-top:4px">VS</div></div>
+      <div class="pside r">${avatar(st.opponent.name, "lg")}<div class="pb"><b>${esc(st.opponent.name)}</b><div class="muted">${tier(st.opponent.elo)[1]} · ${st.opponent.elo}</div><div class="bar" style="margin-top:8px"><i id="opb" style="width:0"></i></div></div></div></div>
     <div class="row" style="justify-content:space-between;margin:16px 0 12px"><div class="qnav" id="qnav"></div><button class="btn" id="submit">Nộp bài</button></div>
     <div class="card qcard" id="qb"></div>`;
   $("#submit").onclick = async () => { if (confirm("Nộp bài? Câu chưa làm tính 0 điểm.")) { await api("/api/pvp/submit", { match_id: mid }); tick(); } };
@@ -458,9 +475,9 @@ async function result(st) {
       <div class="delta">Elo ${ch.before} → ${ch.after} (${ch.delta >= 0 ? "+" : ""}${ch.delta})</div></div>
     ${ch.fast_answers && ch.fast_answers.length ? `<div class="reason" style="margin-top:12px">⚠️ Câu ${ch.fast_answers.join(", ")} trả lời nhanh bất thường (&lt; 3 giây) — đã ghi lại để kiểm tra gian lận.</div>` : ""}
     <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Xem lại từng câu</h3><div class="row"><button class="btn" onclick="go('home')">Trang chủ</button><button class="btn primary" onclick="go('pvp')">⚔️ Trận mới</button></div></div>
-      <table class="tbl" style="margin-top:10px"><tr><th>#</th><th>Dạng</th><th>Chủ đề</th><th>Em</th><th>Đối thủ</th><th>Tối đa</th><th>Đáp án</th></tr>
+      <table class="tbl" style="margin-top:10px"><tr><th>#</th><th>Dạng</th><th>Chủ đề</th><th>Em</th><th>Đối thủ</th><th>Tối đa</th><th>Đáp án</th><th></th></tr>
       ${r.review.map((x) => `<tr><td>${x.index}</td><td>${esc(PART[x.phan] || x.phan)}</td><td>${esc(topicName(x.topic_code))}</td>
-        <td><b style="color:${x.points[me] >= x.max ? "var(--ok)" : x.points[me] > 0 ? "var(--warn)" : "var(--bad)"}">${x.points[me]}</b></td><td>${x.points[opp]}</td><td class="muted">${x.max}</td><td>${esc(x.dap_an)}</td></tr>`).join("")}</table>
+        <td><b style="color:${x.points[me] >= x.max ? "var(--ok)" : x.points[me] > 0 ? "var(--warn)" : "var(--bad)"}">${x.points[me]}</b></td><td>${x.points[opp]}</td><td class="muted">${x.max}</td><td>${esc(x.dap_an)}</td><td>${solBtn(x.qid)}</td></tr>`).join("")}</table>
       <p class="muted">Thời gian: em ${r.time[me]}s · đối thủ ${r.time[opp]}s. Elo câu hỏi cũng được cập nhật theo kết quả trận.</p></div>`;
 }
 
@@ -511,9 +528,9 @@ async function practice() {
         ${r.weakest ? `<div class="delta">Nên luyện thêm: ${esc(topicName(r.weakest))}</div>` : ""}</div>
       <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Xem lại từng câu</h3>
         <div class="row"><button class="btn" onclick="go('home')">Trang chủ</button><button class="btn primary" onclick="go('practice')">📘 Luyện tiếp</button></div></div>
-        <table class="tbl" style="margin-top:10px"><tr><th>#</th><th>Dạng</th><th>Chủ đề</th><th>Em chọn</th><th>Đáp án</th><th>Điểm</th></tr>
+        <table class="tbl" style="margin-top:10px"><tr><th>#</th><th>Dạng</th><th>Chủ đề</th><th>Em chọn</th><th>Đáp án</th><th>Điểm</th><th></th></tr>
         ${r.review.map((x) => `<tr><td>${x.index}</td><td>${esc(PART[x.phan] || x.phan)}</td><td>${esc(topicName(x.topic_code))}</td><td>${esc(yourStr(x.your))}</td><td><b>${esc(keyStr(x.correct))}</b></td>
-          <td><b style="color:${x.points >= x.max ? "var(--ok)" : x.points > 0 ? "var(--warn)" : "var(--bad)"}">${x.points}</b> <span class="muted">/ ${x.max}</span></td></tr>`).join("")}</table></div>
+          <td><b style="color:${x.points >= x.max ? "var(--ok)" : x.points > 0 ? "var(--warn)" : "var(--bad)"}">${x.points}</b> <span class="muted">/ ${x.max}</span></td><td>${solBtn(x.qid)}</td></tr>`).join("")}</table></div>
       <div class="card" style="margin-top:16px"><h3>Theo chủ đề</h3>${Object.entries(r.topics).map(([k, v]) => `<div class="topic"><div class="row"><span>${esc(topicName(k))}</span><b>${v.points} / ${v.max}</b></div>
         <div class="bar"><i style="width:${v.max ? Math.max(4, v.points / v.max * 100) : 0}%;background:${v.points / v.max >= .8 ? "#059669" : v.points / v.max >= .5 ? "#f59e0b" : "#e11d48"}"></i></div></div>`).join("")}</div>`;
   }
