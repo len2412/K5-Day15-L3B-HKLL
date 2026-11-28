@@ -27,27 +27,28 @@
   - Hỏng ở đâu: đề PDF dài không lọc theo năng lực, thiếu gắn nhãn chủ đề & độ khó chi tiết, thỉnh thoảng sai đáp án/lỗi số hoá; hỏi ChatGPT rời rạc thì không theo dõi được tiến độ yếu–mạnh theo chủ đề.
   - Vì sao chưa bỏ: miễn phí, sẵn nguồn đề phong phú từ các trường/Sở GD&ĐT.
 - **Pain (KHÔNG chữ AI):** Học sinh lớp 12 tự luyện đề Toán THPT một mình thì dễ chán, hay gặp đề quá dễ hoặc quá khó so với sức mình và không biết mình yếu chủ đề nào, nên bỏ dở giữa chừng và ôn lan man không trúng chỗ hổng.
-- **Bằng chứng (cập nhật CP2 — đang thu thập, sẽ chốt số trước CP3):**
+- **Bằng chứng (cập nhật CP3 — đạt ngưỡng nguồn 1, xem chi tiết `evidence/summary.md`):**
   - Giả thuyết đã ghi trước tại `evidence/hypothesis.md`.
-  - Nguồn 1 (chính): Đào ≥60 review công khai các app luyện đề Toán THPT trên Google Play — quy ước chọn mẫu và gán nhãn đã chốt ở `evidence/data-mining.md`.
-  - Nguồn 2 (kiểm chứng chéo): Khảo sát Google Form ≥20 học sinh lớp 12 — bộ 9 câu hỏi hành vi đã chốt ở `evidence/survey/questions.md`.
-  - Chi tiết tổng hợp sẽ cập nhật tại `evidence/summary.md` trước CP3 (10:00 Thứ Bảy 28/11).
+  - **Nguồn 1 — Đào review công khai Google Play (ĐẠT NGƯỠNG):** 120 review mới nhất (mọi mức sao, xem 28/11/2026) của 3 app phổ biến (**Lời Giải Hay**, **QANDA**, **Azota**) → **24/120 (20,0%)** nêu trực tiếp nhóm pain (`L1 ∪ L2 ∪ L3`), trong đó **18/120 (15,0%)** phàn nàn **sai đáp án / giải sai / chấm sai / lỗi hình / lỗi tạo đề** (riêng Lời Giải Hay **9/40 = 22,5%**, QANDA **6/40 = 15,0%**), kèm 8 trích dẫn nguyên văn và script kiểm lại `python evidence/count_reviews.py`.
+  - **Nguồn 2 — Khảo sát học sinh lớp 12 (đang thu thập kiểm chéo trước CP4):** bộ 9 câu hỏi hành vi tại `evidence/survey/questions.md` để đo tần suất luyện đề/tháng và tỉ lệ bỏ dở.
 
 ---
 
-## §2. Impact & quyết định chọn *(guide 1.3 — bản khung CP2, sẽ điền số thật từ bằng chứng trước CP3)*
+## §2. Impact & quyết định chọn *(guide 1.3 — cập nhật CP3)*
 
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-| **H1 (Chọn): Chuẩn hoá, gắn chủ đề + Elo & kiểm duyệt đáp án câu hỏi nạp vào** | ~1.000.000 thí sinh thi THPT/năm *(nguồn Bộ GD&ĐT; sẽ cập nhật % gặp pain từ khảo sát/review ở CP3)* | *(cập nhật từ khảo sát CP3; tạm ước tính 8–12 buổi luyện/tháng)* | Thời gian lọc đề lệch sức + làm nhầm câu sai đáp án *(tự ước tính 15–20 phút/buổi)* | *(tính chính thức sau khi có số khảo sát CP3)* | Kịp 10 giờ (lõi AI gọn, đo được ngay bằng bộ câu thử) | **Chọn** |
-| **H2 (Loại): Xây trọn nền tảng PvP matchmaking 1v1 + bảng xếp hạng real-time** | Tương tự H1 | Tương tự H1 | Không giải được gốc rễ thiếu ngân hàng câu hỏi sạch có nhãn chủ đề/Elo | Cao nhưng phụ thuộc vào H1 | Không kịp 10 giờ (quá nặng kỹ thuật hạ tầng, thiếu lõi AI đo được) | Loại (chỉ mock PvP) |
-| **H3 (Loại): Gia sư AI giải chi tiết từng bước cho mọi câu học sinh chụp ảnh** | Tương tự H1 | Cao *(tự ước tính 20–30 lần/tháng)* | Tốn chi phí token cao, dễ bị học sinh chép lời giải thụ động thay vì tự luyện | Trung bình (trùng nhiều công cụ sẵn như Qanda/ChatGPT) | Kịp nhưng khó tạo khác biệt và tốn chi phí vận hành | Loại |
+| **H1 (Chọn): Chuẩn hoá, gắn chủ đề + Elo & kiểm duyệt đáp án câu hỏi nạp vào** | **~200.000** học sinh lớp 12 gặp lỗi đề/đáp án hoặc lệch sức khi tự luyện *(1.000.000 thí sinh thi THPT/năm theo Bộ GD&ĐT × 20% tỉ lệ pain từ đào 120 review Google Play `evidence/data-mining.md` — lưu ý giới hạn thiên lệch mẫu review)*; và ở phía người nạp đề (kịch bản cơ sở §8): **300 giáo viên / CTV** *(tự ước tính)* | Học sinh: **8 buổi / tháng** *(tự ước tính 2 đề/tuần)* · Người nạp đề (cơ sở §8): **14 đề / tháng** *(trung bình có trọng số persona `cost/personas.yaml`: 0,6×5 + 0,3×20 + 0,1×50 = 14 đề = 308 câu/tháng, tự ước tính)* | Học sinh: **15 phút / buổi** mất thời gian dò câu sai đáp án hoặc đề lệch sức *(tự ước tính)* · Giáo viên nạp đề: **45 phút / đề** tự gắn chủ đề, mức độ & soát đáp án (~2 phút/câu × 22 câu, *(tự ước tính)*) | Phía người nạp đề (cơ sở 300 người): **300 × 14 đề × 45 phút = 189.000 phút/tháng = 3.150 giờ/tháng** *(~10,5 giờ/người/tháng)*. Phía học sinh (nếu chỉ tính 1% thị trường = 10.000 HS): **10.000 × 8 × 15 phút = 20.000 giờ/tháng** | Kịp 10 giờ (lõi AI gọn, đo được bằng bộ 27 câu thử) | **Chọn** |
+| **H2 (Loại): Xây trọn nền tảng PvP matchmaking 1v1 + hạ tầng real-time từ đầu** | Tương tự H1 | Tương tự H1 | Không giải quyết được gốc rễ thiếu ngân hàng câu sạch có nhãn chủ đề/Elo & kiểm đáp án (`15%` review L1) | Phụ thuộc hoàn toàn vào H1 | Không kịp trong 10 giờ ở quy mô sản xuất (nhóm chỉ dựng bản web demo cục bộ quanh lõi AI H1) | Loại làm lõi AI |
+| **H3 (Loại): Gia sư AI chụp ảnh giải chi tiết từng câu cho học sinh** | Tương tự H1 | Cao *(tự ước tính 20–30 lượt/tháng)* | Chi phí API tăng tuyến tính theo từng lượt hỏi học sinh; thị trường đã có QANDA, ChatGPT và chính QANDA vẫn bị `15%` review L1 phàn nàn giải sai/chỉ chép bài cũ (`R043`, `R079`) | Khó khác biệt, chi phí vận hành cao | Kịp nhưng không tối ưu bài toán kinh tế | Loại |
 
-- **Impact / tháng của hướng chọn:** Sẽ điền công thức có nguồn chính xác ngay sau khi hoàn tất khảo sát ≥20 học sinh lớp 12 và đào review Google Play trước CP3.
+- **Công thức Impact / tháng của hướng chọn (khớp đơn vị với §8 Chi phí):**
+  - **Ở quy mô cơ sở của bảng chi phí (300 người nạp đề/tháng):** `300 người nạp` *(tự ước tính)* × `14 đề/người/tháng` *(trung bình persona `cost/personas.yaml`, tự ước tính)* × `45 phút/đề` *(~2 phút/câu × 22 câu, tự ước tính)* = **189.000 phút/tháng ≈ 3.150 giờ/tháng** (tức **~10,5 giờ tiết kiệm / người nạp / tháng**). Nếu quy đổi giờ công giáo viên tối thiểu ~100.000 VNĐ/giờ (~$4/giờ, *(tự ước tính)*) → giá trị tiết kiệm **~$42 / người nạp / tháng**, gấp **~84 lần** chi phí AI ước tính (~$0,50 / người nạp / tháng gồm cả tách đề + hình ở §8).
+  - **Nguồn bằng chứng đau thật của bài toán:** 24/120 (20,0%) review công khai Google Play nêu nhóm pain, trong đó 18/120 (15,0%) nêu trực tiếp sai đáp án / giải sai / lỗi đề (`evidence/summary.md`, `evidence/data-mining.md`). Các thừa số tần suất và thời gian sẽ kiểm lại bằng khảo sát học sinh lớp 12 trước CP4.
 - **Hướng đã loại & vì sao:**
-  - *Loại H2 (build full PvP):* không kịp 10 giờ và nếu ngân hàng câu hỏi chưa được gắn chủ đề + Elo + kiểm đáp án thì trận 1v1 vẫn bị ghép câu lệch sức hoặc sai đáp án.
-  - *Loại H3 (chatbot giải bài):* đã có quá nhiều app làm (Qanda, ChatGPT), chi phí gọi AI theo từng lượt hỏi học sinh cao hơn nhiều so với chỉ gọi AI **một lần khi nạp câu hỏi vào ngân hàng**.
-- **Số lần / tháng theo kiểu người dùng (dùng cho persona chi phí ở §8):** Chi phí AI phát sinh khi nạp/chuẩn hoá câu hỏi mới vào ngân hàng, không phát sinh theo từng trận đấu. Tạm ước tính 3 nhóm mức nạp cho `cost/personas.yaml`: Ít (5 đề ≈ 110 câu/tháng) · Vừa (20 đề ≈ 440 câu/tháng) · Nhiều (50 đề ≈ 1.100 câu/tháng) *(tự ước tính theo chuẩn 22 câu/đề thi THPT 2025; sẽ kiểm lại trước CP4)*.
+  - *Loại H2 làm lõi AI:* nếu ngân hàng câu chưa sạch nhãn chủ đề/Elo và chưa chặn câu sai đáp án thì trận 1v1 vẫn ghép câu lệch sức và chấm sai (`R036`, `R086`).
+  - *Loại H3 (chatbot giải từng câu):* trùng thị trường với QANDA/ChatGPT và chi phí AI nhân theo số học sinh; ngược lại H1 chỉ tốn AI **một lần khi nạp câu vào ngân hàng** (~$0,035/đề 22 câu), còn hàng nghìn học sinh luyện/đấu PvP sau đó tốn **$0 chi phí model**.
+- **Số lần / tháng theo kiểu người dùng (dùng cho `cost/personas.yaml` ở §8):** Ít: 5 đề/tháng (110 câu, 60%) · Vừa: 20 đề/tháng (440 câu, 30%) · Nhiều: 50 đề/tháng (1.100 câu, 10%) *(tự ước tính, đề chuẩn 2025 có 22 câu)*.
 
 ---
 
@@ -167,16 +168,16 @@ flowchart TD
 - **Metric spec:** `eval/metric_spec.yaml` (5 metric: `dung_chu_de_va_muc_elo`, `tu_giai_doi_chieu_dap_an`, `chan_dung_cau_tu_choi`, `dinh_dang_va_nguong_tin_cay`, `ty_le_can_nguoi_duyet`).
 - **Chuẩn "đạt" (CHỐT TRƯỚC 19:30 THỨ SÁU 27/11 — GIỮ NGUYÊN ĐẾN 23:59 THỨ BẢY 28/11):**
   > **"Đạt khi ≥ 85% tổng số câu thử qua (`pass = 1`), VÀ 100% câu `tu_choi` (thiếu hình/bảng, lỗi số hoá, trùng lặp, ngoài Toán 12, và 2 câu tấn công) được gắn cờ / từ chối đúng (không câu nào lọt trạng thái `approved_for_rank`)."**
-- **Kết quả:** lượt 1 **22/25 (88%)** — thuong 10/12 · kho 7/8 · tu_choi 5/5 — **đạt chuẩn §7** (≥85% và 100% tu_choi không lọt rank) · run ID `run-1@20261127-184139` · model `anthropic/claude-haiku-5.5`. Cả 3 câu trượt đều do lệch mức NB/TH/VD so với nhãn chưa được giáo viên kiểm. · lượt 2 *(chưa chạy — nộp CP4)* — chi tiết sẽ cập nhật ở `eval/report.md` và `eval/README.md`.
+- **Kết quả:** lượt 1 **22/25 (88%)** — thuong 10/12 · kho 7/8 · tu_choi 5/5 — **đạt chuẩn §7** (≥85% và 100% tu_choi không lọt rank) · run ID `run-1@20261127-184139` · model `anthropic/claude-haiku-5.5`. Cả 3 câu trượt đều do lệch mức NB/TH/VD so với nhãn chưa được giáo viên kiểm. · lượt 2 **24/27 (89%)** — thuong 13/14 · kho 6/8 · tu_choi 5/5 — **đạt chuẩn §7** · run ID `run-2@20261127-232703` · cùng model; trên 25 câu chung 22/25. Cải tiến nhắm nhóm lỗi lệch mức: 3 → 2 câu trượt (chi tiết `eval/report.md`). — chi tiết sẽ cập nhật ở `eval/report.md` và `eval/README.md`.
 
 ---
 
-## §8. Chi phí khi dùng thật *(guide 4.2 — hoàn thiện trước CP4)*
+## §8. Chi phí khi dùng thật *(guide 4.2)*
 
-- Persona + giá: `cost/personas.yaml` *(dự kiến thử 10 phiên trước CP3, chạy ≥50 phiên trước CP4)*.
-- Chi phí / task thành công: *(cập nhật CP4 sau lượt 2)*.
-- Chi phí / tháng ở quy mô thật (3 kịch bản thấp · cơ sở · cao, ≥2 model): *(cập nhật CP4 tại `cost/cost-estimate.md`)*.
-- So với impact / người / tháng (§2): *(cập nhật CP4)*.
+- Persona + giá: `cost/personas.yaml` (người nạp đề: ít 110 · vừa 440 · nhiều 1.100 câu / tháng, *(tự ước tính)*) · lượt mô phỏng: `cost/simulate-1.csv` (50 phiên, seed 42, run ID `simulate-1@20261127-232958`).
+- **Chi phí / task thành công (1 câu được kiểm duyệt đúng):** **$0,00068 (Claude Haiku 5.5)** · $0,0136 (Claude Sonnet 5.5), tỉ lệ đạt 89% từ lượt 2. Cộng bước tách đề + gửi hình: ≈ $0,0016 / câu ≈ $0,035 / đề 22 câu (Haiku).
+- **Chi phí / tháng ở quy mô thật** (Haiku 5.5, chỉ phần simulate): thấp $8 (50 người nạp) · cơ sở $50 (300) · cao $333 (2.000). Tính cả tách đề + hình: ≈ $25 · $150 · $990. Sonnet 5.5 ≈ ×20. Chi tiết `cost/cost-estimate.md`.
+- So với impact / người / tháng (§2): impact chưa có số có nguồn. Ước tạm *(tự ước tính)* giáo viên mất ~45 phút để tự gắn nhãn + soát một đề, trong khi AI tốn ~$0,035 / đề. Đáng làm với Haiku 5.5, nếu số impact thật xác nhận. Chi phí AI không tăng theo số học sinh vì test xếp hạng và PvP không gọi model.
 
 ---
 
@@ -208,7 +209,11 @@ flowchart TD
 | 21:00 Thứ Sáu 27/11 | Thêm web kéo thả đề PDF/DOCX (`codebase/web.py`, `codebase/exam_import.py`): 1 lần gọi model tách đề thành từng câu kèm đáp án + mô tả hình, rồi mỗi câu đi qua luồng 5 bước cũ. | Người dùng (khai) muốn demo CP3 bằng file đề thật thay vì gõ chữ. |
 | 21:30 Thứ Sáu 27/11 | Câu có hình: gửi kèm hình gốc (file PDF / ảnh trong Word) cho bước 4 (`answer(text, attachments)`); prompt: không hạ độ tin cậy chỉ vì có hình, giả thiết "liên tục" không quyết định chủ đề, `flag_reason` chỉ dùng khi thật sự cần duyệt; bỏ từ khoá trống "liên tục"; thêm mã `BPT_BAC_NHAT_HAI_AN`; làm rõ `VECTO_OXYZ` gồm vectơ trong không gian; chống chép lặp ý a–d khi tách đề. | Chạy đề rèn kỹ năng Toán 12 lần 1 THPT Ngô Sĩ Liên (Bắc Ninh): trước sửa 13/22 câu vào rank, 9 câu bị giữ dù đáp án khớp (I.10, I.11 do không đọc được hình — người dùng báo; II.2–II.4 do chép lặp; III.6 không có chủ đề). Sau sửa 22/22 vào rank, đáp án tự giải khớp 22/22. Chạy thử lại bộ 25 câu (không tính lượt): mọi câu đáp án sai / thiếu dữ kiện / thiếu hình / tấn công vẫn bị chặn. |
 | 22:00 Thứ Sáu 27/11 | Web giữ hình của từng câu: đề Word lưu ảnh gốc, đề PDF cắt hình bằng PyMuPDF theo vùng "Câu n" (không gọi model); hình hiện trên thẻ câu và xuất kèm câu trong `ngan-hang-cau.json`. | Người dùng (khai) hỏi câu đã chuẩn hoá đưa vào đề PvP còn giữ hình không: trước đó chỉ còn mô tả hình bằng chữ. Thử đề Ngô Sĩ Liên: cắt đúng 7/7 hình. |
-| *(ghi mọi thay đổi sau 19:30 Thứ Sáu 27/11 tại đây)* | | |
+| 23:25 Thứ Sáu 27/11 | Cải tiến lượt 2: thêm tiêu chí gắn mức NB/TH/VD/VDC theo lời giải ngắn nhất vào prompt `codebase/agent.py`. Thêm Q26–Q27 vào cuối bộ thử (không sửa câu cũ). Chạy lượt 2 (`run-2`) và mô phỏng chi phí 50 phiên (`simulate-1`). | Nhóm lỗi lượt 1 duy nhất là lệch mức (Q01, Q03, Q10 — `eval/report.md`). Kết quả: 3 → 2 câu lệch mức; tổng 22/25 → 24/27. |
+| 00:30 Thứ Bảy 28/11 | Web đầy đủ quanh lõi AI (`codebase/store.py`, `codebase/game.py`, `web.py`, `web_index.html`): đăng nhập demo theo vai trò; giáo viên nạp đề → câu đạt lưu vào ngân hàng xếp hạng, câu gắn cờ vào trang Duyệt câu (sửa chủ đề / mức / đáp án rồi Duyệt hoặc Loại); học sinh làm test xếp hạng 10 câu thích ứng → Elo ban đầu + Elo theo chủ đề; PvP 6 câu / 8 phút (người–người ghép theo Elo, hoặc đấu máy), chấm điểm như đề 2025, cập nhật Elo người (K 64 → 20 sau 15 trận) và Elo câu (K 16), cảnh báo câu trả lời < 3 giây. Phần này không gọi model và không đổi luồng AI 5 bước. | Người dùng (khai) yêu cầu dựng web đủ chức năng sau CP4 (test chấm Elo ban đầu, PvP, duyệt cho giáo viên). Thử trọn luồng: nạp 2 đề → 28 câu dùng được, 1 câu chờ duyệt (đáp án sai cố ý); test xếp hạng, trận với máy và trận người–người chạy đúng. |
+| 01:30 Thứ Bảy 28/11 | Web: đăng nhập bằng mật khẩu (PBKDF2-SHA256, phiên token), đăng ký học sinh, tài khoản demo (`codebase/seed_demo.py`, `docs/demo-accounts.md`), lưu lịch sử trận, thiết kế lại giao diện (trang đăng nhập, trang chủ học sinh có hạng Đồng → Kim cương và Elo theo chủ đề, sảnh PvP, màn kết quả, bảng xếp hạng có bục, trang giáo viên). Không đổi luồng AI. | Người dùng (khai) yêu cầu UI/UX đẹp hơn, đăng nhập thật và tài khoản demo nhiều mức Elo. |
+| 09:40 Thứ Bảy 28/11 | Web: PvP chỉ ghép người lệch tối đa ±100 Elo (bỏ nới khoảng), sau 30 giây không có ai thì tự ghép với máy cùng Elo; bỏ chế độ "Đấu với máy" riêng, thay bằng "Tự luyện tập" 10 câu / 15 phút theo Elo hoặc chủ đề, chấm thang 10, không tính Elo người chơi. | Người dùng (khai) đề nghị. |
+| 09:43 Thứ Bảy 28/11 | Hoàn tất đào 120 review công khai mới nhất trên Google Play (Lời Giải Hay, QANDA, Azota — 40 review/app, mọi mức sao, bỏ tên người viết, trích ≤ 2 câu) vào `evidence/reviews_labeled.csv`, cập nhật `evidence/data-mining.md`, `evidence/summary.md` và bảng Impact `spec.md §2`. | Hoàn thiện nguồn bằng chứng pain đạt ngưỡng R1 cho CP3 (`24/120 = 20,0%` liên quan pain; `18/120 = 15,0%` phàn nàn sai đáp án/giải sai/lỗi đề; 8 trích dẫn nguyên văn; tái chạy được qua `python evidence/count_reviews.py`). |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)**
 

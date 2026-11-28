@@ -1,11 +1,16 @@
-"""Mini web MathDuel — kéo thả đề PDF / DOCX (có hình, có đáp án), AI tách từng câu rồi kiểm duyệt như agent.py.
+"""Web MathDuel — giáo viên nạp đề + duyệt câu, học sinh làm test xếp hạng + đấu PvP.
+
+Giáo viên: kéo thả đề PDF / DOCX (có hình, có đáp án) → AI tách từng câu → kiểm duyệt như agent.py → câu đạt vào
+ngân hàng xếp hạng, câu bị gắn cờ vào hàng chờ duyệt (store.py). Học sinh: test xếp hạng + PvP (game.py, không gọi model).
 
 Chạy:  python codebase/web.py      → mở http://localhost:8000
 Chỉ dùng thư viện chuẩn. Model lấy từ .env như bản dòng lệnh (MODEL_PROVIDER=openrouter).
 
 Luồng: file → exam_import.extract_questions (1 lần gọi model, chép + tách đề) → mỗi câu → agent.answer(line)
 (5 bước cũ: kiểm cấu trúc → trùng → tra khung chủ đề → model gắn nhãn + tự giải → cổng chặn) → thẻ kết quả.
-Không lưu file đề, không ghi vào ngân hàng câu: chỉ hiển thị đề xuất.
+Không lưu file đề gốc; chỉ lưu từng câu (chữ + hình đã cắt) vào data/mathduel.db.
+Đăng nhập: tên đăng nhập + mật khẩu (băm PBKDF2-SHA256, phiên bằng token 7 ngày). Học sinh tự đăng ký được;
+tài khoản giáo viên chỉ tạo bằng codebase/seed_demo.py. Tài khoản demo: docs/demo-accounts.md.
 """
 import base64
 import json
@@ -28,6 +33,8 @@ sys.path.insert(0, HERE)
 
 from agent import answer  # noqa: E402
 from exam_import import extract_questions  # noqa: E402
+import game  # noqa: E402
+import store  # noqa: E402
 
 PORT = int(os.environ.get("PORT", "8000"))
 MAX_BYTES = 15 * 1024 * 1024
@@ -66,6 +73,11 @@ def _run_job(job_id, filename, data):
             job["questions"][i]["result"] = res
 
     list(POOL.map(work, range(len(job["questions"]))))
+    saved = 0
+    for i, view in enumerate(job["questions"]):  # lưu vào ngân hàng: đạt → approved, gắn cờ → chờ duyệt
+        if store.save_checked(job["filename"], RAW[job_id][i], view.get("result"), FIGS[job_id].get(i), job.get("by", "")):
+            saved += 1
+    job["saved"] = saved
     job["state"] = "done"
 
 
@@ -81,7 +93,50 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _user(self, role=None):
+        auth = self.headers.get("Authorization") or ""
+        u = store.user_by_token(auth[7:].strip() if auth.startswith("Bearer ") else "")
+        if not u or (role and u["role"] != role):
+            raise PermissionError("cần đăng nhập%s" % (" với vai trò giáo viên" if role == "teacher" else
+                                                         " với vai trò học sinh" if role == "student" else ""))
+        return u
+
+    def _api(self, fn):
+        try:
+            return self._send(200, fn())
+        except PermissionError as e:
+            return self._send(401, {"error": str(e)})
+        except ValueError as e:
+            return self._send(400, {"error": str(e)})
+
     def do_GET(self):
+        path = self.path.split("?")[0]
+        if path.startswith("/fig/"):  # /fig/<qid>/<k>.png — hình của câu trong ngân hàng
+            parts = path.strip("/").split("/")
+            fp = store.fig_path(parts[1], parts[2].split(".")[0]) if len(parts) == 3 else None
+            if not fp:
+                return self._send(404, {"error": "không có hình"})
+            with open(fp, "rb") as f:
+                return self._send(200, f.read(), "image/png")
+        if path == "/api/me":
+            return self._api(lambda: store.public_user(self._user()))
+        if path == "/api/review":
+            return self._api(lambda: (self._user("teacher"), store.list_questions("pending"))[1])
+        if path == "/api/bank":
+            return self._api(lambda: (self._user("teacher"), {"stats": store.bank_stats(),
+                                                                "questions": store.list_questions()})[1])
+        if path == "/api/matches":
+            return self._api(lambda: store.recent_matches(self._user("student")["id"]))
+        if path == "/api/review/count":
+            return self._api(lambda: (self._user("teacher"), {"pending": store.bank_stats()["pending"]})[1])
+        if path == "/api/leaderboard":
+            return self._api(lambda: store.leaderboard())
+        if path == "/api/pvp/poll":
+            return self._api(lambda: game.poll_queue(self._user("student")["id"]))
+        if path.startswith("/api/practice/"):
+            return self._api(lambda: game.practice_state(path.rsplit("/", 1)[-1], self._user("student")["id"]))
+        if path.startswith("/api/pvp/match/"):
+            return self._api(lambda: game.match_state(path.rsplit("/", 1)[-1], self._user("student")["id"]))
         if self.path in ("/", "/index.html"):
             with open(os.path.join(HERE, "web_index.html"), "rb") as f:
                 return self._send(200, f.read(), "text/html; charset=utf-8")
@@ -141,7 +196,45 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode("utf-8"))
         except ValueError:
             return self._send(400, {"error": "dữ liệu gửi lên không đúng"})
+        if self.path == "/api/login":
+            return self._api(lambda: store.authenticate(body.get("username"), body.get("password")))
+        if self.path == "/api/register":
+            return self._api(lambda: store.register_student(body.get("username"), body.get("password"),
+                                                            body.get("name"), body.get("school", "")))
+        if self.path == "/api/logout":
+            auth = self.headers.get("Authorization") or ""
+            store.logout(auth[7:].strip())
+            return self._send(200, {"ok": True})
+        if self.path.startswith("/api/review/"):
+            qid = int(self.path.rsplit("/", 1)[-1])
+            return self._api(lambda: store.review(qid, body.get("action"), self._user("teacher")["name"],
+                                                  body.get("topic_code"), body.get("level"), body.get("dap_an")))
+        if self.path == "/api/placement/start":
+            return self._api(lambda: game.placement_start(self._user("student")["id"]))
+        if self.path == "/api/placement/answer":
+            return self._api(lambda: game.placement_answer(body.get("sid"), self._user("student")["id"],
+                                                           int(body.get("qid") or 0), body.get("answer")))
+        if self.path == "/api/practice/start":
+            return self._api(lambda: game.practice_start(self._user("student")["id"], body.get("topic") or None))
+        if self.path == "/api/practice/answer":
+            return self._api(lambda: game.practice_answer(body.get("sid"), self._user("student")["id"],
+                                                          int(body.get("index")), body.get("answer")))
+        if self.path == "/api/practice/submit":
+            return self._api(lambda: game.practice_submit(body.get("sid"), self._user("student")["id"]))
+        if self.path == "/api/pvp/queue":
+            return self._api(lambda: game.queue(self._user("student")["id"], body.get("mode")))
+        if self.path == "/api/pvp/leave":
+            return self._api(lambda: (game.leave_queue(self._user("student")["id"]), {"ok": True})[1])
+        if self.path == "/api/pvp/answer":
+            return self._api(lambda: game.match_answer(body.get("match_id"), self._user("student")["id"],
+                                                       int(body.get("index")), body.get("answer")))
+        if self.path == "/api/pvp/submit":
+            return self._api(lambda: (game.match_submit(body.get("match_id"), self._user("student")["id"]), {"ok": True})[1])
         if self.path == "/api/jobs":
+            try:
+                teacher = self._user("teacher")
+            except PermissionError as e:
+                return self._send(401, {"error": str(e)})
             filename = body.get("filename") or ""
             try:
                 data = base64.b64decode(body.get("data_b64") or "")
@@ -152,10 +245,15 @@ class Handler(BaseHTTPRequestHandler):
             if not filename.lower().endswith((".pdf", ".docx")):
                 return self._send(400, {"error": "chỉ nhận .pdf hoặc .docx"})
             job_id = uuid.uuid4().hex[:10]
-            JOBS[job_id] = {"id": job_id, "filename": filename, "state": "extracting", "questions": [], "error": ""}
+            JOBS[job_id] = {"id": job_id, "filename": filename, "state": "extracting", "questions": [], "error": "",
+                            "by": teacher["name"]}
             threading.Thread(target=_run_job, args=(job_id, filename, data), daemon=True).start()
             return self._send(200, {"id": job_id})
         if self.path == "/api/check":
+            try:
+                self._user("teacher")
+            except PermissionError as e:
+                return self._send(401, {"error": str(e)})
             line = (body.get("line") or "").strip()
             if not line:
                 return self._send(400, {"error": "chưa có câu hỏi"})

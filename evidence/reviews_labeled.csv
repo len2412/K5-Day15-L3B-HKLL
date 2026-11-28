@@ -1,1 +1,121 @@
-review_id,app_name,source_url,viewed_date,review_date,stars,quote_max_2_sentences,label,notes
+﻿review_id,app_name,source_url,viewed_date,review_date,stars,quote_max_2_sentences,label,notes
+R001,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-26,5,hay,L0_khen_chung,
+R002,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-26,4,lời giải rất hay. có vài bài ko đúng😊,L1_sai_dap_an_loi_de,có vài bài không đúng
+R003,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-25,5,"hay, dễ hiểu đáng dùng một trong những app không thể thiếu của hs và sinh viên",L0_khen_chung,
+R004,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-25,5,hay ông thầy dạy tao khó nhưng nhờ cái app này mà tao hiểu bài hơn,L0_khen_chung,
+R005,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-24,4,ok,L0_khen_chung,
+R006,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-24,5,bài viết này hay 5 sao là đúng,L0_khen_chung,
+R007,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-24,5,app hay giúp trong việc học còn hướng dẫn cách giải nx,L0_khen_chung,
+R008,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-23,5,tốt,L0_khen_chung,
+R009,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-20,1,sai hết lên lớp bị tụi nó trêu là queeeeeeeeeee chưa kìa,L1_sai_dap_an_loi_de,giải sai ảnh hưởng học sinh trên lớp
+R010,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-20,4,hơi nhiều quảng cáo nhân rất tốt có những bài bạn chưa làm tốt là sai,L1_sai_dap_an_loi_de; L4_khac_ky_thuat_quang_cao,có bài giải sai + nhiều quảng cáo
+R011,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-17,4,sửa chức năng máy tính nha ac. ấn SHIFT FACT không được.xin cám ơn,L4_khac_ky_thuat_quang_cao,lỗi tính năng máy tính
+R012,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-16,5,tốt,L0_khen_chung,
+R013,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-14,5,xứng đáng 5 sao,L0_khen_chung,
+R014,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-13,4,nói chung là ko tự chọn được đáp án,L4_khac_ky_thuat_quang_cao,lỗi thao tác chọn đáp án
+R015,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-13,1,vô coi mà cứ hiện quảng cáo rồi văng app liên tục khó chịu cực kì,L4_khac_ky_thuat_quang_cao,quảng cáo + văng app
+R016,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-13,5,cũng được🙄🙄🙄,L0_khen_chung,
+R017,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-12,5,hay,L0_khen_chung,
+R018,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-12,5,rất hữu ích để học nên cho 5 sao 🥰🤡🐍🐍🐍🐍,L0_khen_chung,
+R019,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-12,5,nó đã giúp tôi trong việc học rất nhiều,L0_khen_chung,
+R020,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-12,5,lời giải rất hay cũng còn một số sai xót về chính tả ạ 🥰🥰🥰,L1_sai_dap_an_loi_de,sai sót chính tả trong lời giải
+R021,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-12,3,bài 8:phòng trào Tây Sơn (lịch sử) không có câu 4.Quang Trung bước đầu xây dựng đất nước,L1_sai_dap_an_loi_de,thiếu câu trong bài học
+R022,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-10,5,rất tốt,L0_khen_chung,
+R023,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-10,5,được đấy hihihi,L0_khen_chung,
+R024,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-10,5,hay dễ hiểu,L0_khen_chung,
+R025,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-09,4,Là thì cx đc như mà ko chi tiết lắm,L2_lech_suc_thieu_phan_loai,lời giải chưa chi tiết
+R026,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-09,1,lời giải hay mà sai?,L1_sai_dap_an_loi_de,lời giải sai
+R027,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-05,5,trong học tập này rất kỳ diệu và trong học tập chúc bạn thành công 5-10 sao nhé 💖 chúc mừng năm mới 2026-2027,L0_khen_chung,
+R028,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-05,5,xài đc đúng,L0_khen_chung,
+R029,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-05,1,"quảng cáo miết, nhấn xóa r mà cưa hiện th, phiền !!! Bài thì nhiều mà hơn nửa thời gian là đóng quảng cáo, thoát lgh vô lại, chịu luôn !!!!",L4_khac_ky_thuat_quang_cao,quảng cáo dày
+R030,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-03,5,cảm ơn đã ra ứng dụng này thank you ❤,L0_khen_chung,
+R031,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-03,1,"lời giải thì thiếu tùm lum, bài thì giải khó hiểu, bài thì giải quá dài",L1_sai_dap_an_loi_de; L2_lech_suc_thieu_phan_loai,lời giải thiếu + khó hiểu/quá dài
+R032,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-02,5,"rất hay , rất hiệu quả",L0_khen_chung,
+R033,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-02,5,Cũng tốt đáng dùng 👍,L0_khen_chung,
+R034,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-02,4,cũng đúng nhưng k hiểu vài bài,L2_lech_suc_thieu_phan_loai,chưa hiểu vài bài
+R035,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-02,4,ứng dụng xài tốt giúp giải bài tập đc tuy nhiên một số sách thay đổi và mỗi lần vào trang nào đó một lần thì phk thoát ra thì mới vô trang đó tiếp đc,L3_lech_chuong_trinh_2018; L4_khac_ky_thuat_quang_cao,sách thay đổi + lỗi điều hướng
+R036,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-02,1,sai đáp án . Tôi chọn câu B thì nó nói bảo sai nó bảo đáp án B,L1_sai_dap_an_loi_de,lỗi đáp án trắc nghiệm (chọn B báo sai rồi hiện B)
+R037,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-11-02,1,chỉ sai!!!,L1_sai_dap_an_loi_de,chỉ sai
+R038,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-10-30,5,ok,L0_khen_chung,
+R039,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-10-30,5,"ad ơi nút lưu ở cuối bài mất tiêu rồi ạ, em k lưu bài về xem office được nữa á 😭",L4_khac_ky_thuat_quang_cao,mất nút lưu offline
+R040,Loigiaihay,https://play.google.com/store/apps/details?id=com.tp.loigiaihay&hl=vi&gl=VN,2026-11-28,2026-10-29,1,"alo có mục lưu bài học nhưng tôi k thấy nút lưu ở đâu , giấu k cho thấy hay j ?",L4_khac_ky_thuat_quang_cao,không thấy nút lưu bài
+R041,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-11-26,5,rất hữu ích,L0_khen_chung,
+R042,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-11-24,5,ko cs j để chê,L0_khen_chung,
+R043,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-11-22,4,"khá tốt, tuy nhiên thì nó không giải mà là nó lấy đáp án giống chứ không giải, nên khi cô cho mấy bài khác đi là coi như vô dụng",L1_sai_dap_an_loi_de; L2_lech_suc_thieu_phan_loai,chỉ tra bài giống sẵn không tự giải được bài mới
+R044,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-11-16,3,quảng cáo hơi nhiều đấy,L4_khac_ky_thuat_quang_cao,nhiều quảng cáo
+R045,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-11-11,1,Lừa đảo tốt nhất không nên dùng,L4_khac_ky_thuat_quang_cao,phàn nàn chung
+R046,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-11-08,4,đc,L0_khen_chung,
+R047,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-11-01,1,tuất quanda óc chó,L4_khac_ky_thuat_quang_cao,phàn nàn chung không rõ nội dung
+R048,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-10-29,1,nói có tất cả các môn mà chỉ thấy có 5 môn,L3_lech_chuong_trinh_2018,thiếu môn học
+R049,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-10-24,2,tôi nói vẽ hình mà ra cái gì ko,L1_sai_dap_an_loi_de,lỗi xử lý hình vẽ
+R050,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-10-22,4,Rất nhiều quảng cáo ko đúng đề bài 😞😞😟😟,L1_sai_dap_an_loi_de; L4_khac_ky_thuat_quang_cao,không đúng đề bài + nhiều quảng cáo
+R051,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-10-20,1,"lừa đảo, nạp tiền vào còn không giải bài tập",L4_khac_ky_thuat_quang_cao,nạp tiền không giải được
+R052,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-10-08,5,"nhờ app giải vừa lâu vừa chậm vừa khó xài nên t có động lực học toán,thanks",L4_khac_ky_thuat_quang_cao,giải chậm khó dùng
+R053,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-30,5,trải nghiệm mới rất đáng thử,L0_khen_chung,
+R054,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-28,5,năm 2019 lớp3 r 2026 lớp 9😭😭,L0_khen_chung,
+R055,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-27,5,"rất hay đăng nhập siêu dễ, mn nên dùng",L0_khen_chung,
+R056,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-23,5,rất hay,L0_khen_chung,
+R057,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-20,1,giải dỡ vỡ lòng,L1_sai_dap_an_loi_de,chất lượng lời giải kém
+R058,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-15,5,nó giải toán rất tối,L0_khen_chung,khen 5 sao (lỗi gõ 'rất tối')
+R059,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-15,5,rất vui được làm quen với với Ai,L0_khen_chung,
+R060,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-13,1,): :(,L4_khac_ky_thuat_quang_cao,chỉ có biểu tượng cảm xúc
+R061,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-11,1,"Mình nạp tiền rồi mà app không giải cho mình, giải lâu nữa, khi tải app không nên nạp tiền, AI vẫn ổn.",L4_khac_ky_thuat_quang_cao,nạp tiền + giải chậm
+R062,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-10,5,đc giải nhanh. video làm trên tiktok cũng hay nx,L0_khen_chung,
+R063,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-07,5,Ý là nó tốt lắm luôn á chỉ cần chụp cái xong nó tự giải mà còn phân tích cho nữa 5 sao luôn kiệm :)),L0_khen_chung,
+R064,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-07,5,tốt,L0_khen_chung,
+R065,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-03,1,gửi ảnh trả lời lâu lắm ko nên tải,L4_khac_ky_thuat_quang_cao,gửi ảnh trả lời lâu
+R066,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-03,1,ko dùng đc tốt nhất ko nên tải ☺️,L4_khac_ky_thuat_quang_cao,không dùng được
+R067,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-03,5,tốt,L0_khen_chung,
+R068,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-09-02,4,quảng cáo nhiều,L4_khac_ky_thuat_quang_cao,nhiều quảng cáo
+R069,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-30,1,lag,L4_khac_ky_thuat_quang_cao,lag
+R070,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-26,1,chụp kkkk đc nói chung là đánh dá 1 sao,L4_khac_ky_thuat_quang_cao,lỗi chụp ảnh
+R071,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-22,5,hay và dễ hiểu,L0_khen_chung,
+R072,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-21,1,app đơ lắm mn ạ. khó chịu cực kì,L4_khac_ky_thuat_quang_cao,app đơ
+R073,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-15,1,"lừa đảo, mang lại trải nghiệm và dịch vụ không tốt.",L4_khac_ky_thuat_quang_cao,dịch vụ kém
+R074,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-12,1,"tệ, lag",L4_khac_ky_thuat_quang_cao,lag
+R075,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-12,1,app đểu,L4_khac_ky_thuat_quang_cao,phàn nàn chung
+R076,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-10,1,app này làm bài sai hết luôn,L1_sai_dap_an_loi_de,làm bài sai hết
+R077,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-09,1,Quảng cáo nhiều quá,L4_khac_ky_thuat_quang_cao,nhiều quảng cáo
+R078,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-08,1,bắt nap tiền app đểu,L4_khac_ky_thuat_quang_cao,bắt nạp tiền
+R079,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-06,1,ứng dụng rác gửi bài mà giải cx méo đc toàn sai số,L1_sai_dap_an_loi_de,gửi bài giải toàn sai số
+R080,QANDA,https://play.google.com/store/apps/details?id=com.mathpresso.qanda&hl=vi&gl=VN,2026-11-28,2026-08-06,5,"App hay quá, chụp ảnh là có ngay đáp án",L0_khen_chung,
+R081,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-27,1,mịa app l không cho gian lận để qua 5 điểm gì hết 😔,L4_khac_ky_thuat_quang_cao,phàn nàn chống gian lận
+R082,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-26,1,vắt kiệt app chẳng có mấy lợi ích kể cả web và app đều như 1 loại app để thu lợi nhuận là chính k có mục đích giáo dục hay cống hiến nào. đánh giá chung nên đóng app sớm,L4_khac_ky_thuat_quang_cao,phàn nàn thu phí
+R083,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-26,1,app lỏ tối ngày nạp mới làm ổn không là cứ hệ thống đông hút máu à,L4_khac_ky_thuat_quang_cao,hệ thống đông/nạp tiền
+R084,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-26,1,"app dễ lộ mã đề,lỗi rất nhiều giáo viên không nên tải",L4_khac_ky_thuat_quang_cao,"lộ mã đề, nhiều lỗi kỹ thuật"
+R085,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-26,1,buồn vì app bắt tôi phải kiểm tra,L4_khac_ky_thuat_quang_cao,chán làm bài kiểm tra (không gộp L2 để giữ tiêu chí chặt)
+R086,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-26,1,chấm bài ko đúng,L1_sai_dap_an_loi_de,chấm bài không đúng
+R087,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-26,1,1 sao vì kh thích làm bài ktra,L4_khac_ky_thuat_quang_cao,không thích làm bài kiểm tra
+R088,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-26,1,app cờ bạc,L4_khac_ky_thuat_quang_cao,phàn nàn chung
+R089,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-25,1,mỗi khi vào app lại thấy khổ,L4_khac_ky_thuat_quang_cao,tâm lý chán nản khi làm bài
+R090,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-25,1,nên thêm phần trò chuyện giao lưu với bb bằng sđt,L2_lech_suc_thieu_phan_loai,muốn thêm tính năng giao lưu bạn bè khi học
+R091,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-25,1,nó k cho chép ai,L4_khac_ky_thuat_quang_cao,chống chép AI
+R092,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-25,1,ko đăng nhập được,L4_khac_ky_thuat_quang_cao,lỗi đăng nhập
+R093,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-24,1,thầy giao quá nhiều bài azota quá tệ,L4_khac_ky_thuat_quang_cao,bị giao nhiều bài tập
+R094,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-24,1,lười,L4_khac_ky_thuat_quang_cao,ngắn/chung
+R095,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-24,1,rất lag,L4_khac_ky_thuat_quang_cao,lag
+R096,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-24,1,app này sinh ra là cho giáo viên chứ học sinh có dùng được đâu,L2_lech_suc_thieu_phan_loai,"thiết kế cho giáo viên, học sinh khó tự luyện"
+R097,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-24,4,bị bắt làm bài nhiều 🥶😨,L4_khac_ky_thuat_quang_cao,bị bắt làm bài nhiều
+R098,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-23,1,buồn lắm mỗi khi ấn vào ứng dụng,L4_khac_ky_thuat_quang_cao,tâm lý chán nản khi mở app
+R099,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-23,1,app nhiều quảng cáo làm phiền người dùng,L4_khac_ky_thuat_quang_cao,nhiều quảng cáo
+R100,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-22,5,"đang học lại trúng luôn hạng 64,vui vãi còn có game chơi nữa,chơi đến mức lên top luôn",L0_khen_chung,khen có bảng xếp hạng và game hoá học tập
+R101,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-19,1,bắt làm kiểm tra,L4_khac_ky_thuat_quang_cao,bị bắt làm kiểm tra
+R102,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-18,1,Chào mừng bạn đến với app azota:)đây là địa ngục của những người lười biến:)😌,L4_khac_ky_thuat_quang_cao,phàn nàn bị ép làm bài
+R103,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-18,1,chịu,L4_khac_ky_thuat_quang_cao,phàn nàn chung
+R104,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-17,1,"không nộp bài được, thế là từ top 1 xuống top >50 do thời gian🤡",L4_khac_ky_thuat_quang_cao,lỗi nộp bài
+R105,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-17,5,QUÁ HAY,L0_khen_chung,
+R106,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-16,3,phai bat luc lam toi moi tim den em💔,L4_khac_ky_thuat_quang_cao,tâm lý chung
+R107,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-16,5,app hữu ích,L0_khen_chung,
+R108,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-15,1,tối ưu quá kém,L4_khac_ky_thuat_quang_cao,tối ưu kém
+R109,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-15,1,đòi nânv vip mới cho thi,L4_khac_ky_thuat_quang_cao,đòi nâng VIP
+R110,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-15,1,tôi thấy cờ rồi sao để tôi thua tôi được 5 ô trước mà????,L4_khac_ky_thuat_quang_cao,lỗi minigame
+R111,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-13,1,"ấn nôp bài không ăn lỗi liên tục mạng đầy nhưng vẫn xoay, lag, đang làm thì out ra ngoài",L4_khac_ky_thuat_quang_cao,"lỗi nộp bài, lag, văng app"
+R112,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-13,1,app gi dau ma bat dang ki vip roi moi cho lam bai cha hieu sao luon mac met ghe lau lau con bi loi,L4_khac_ky_thuat_quang_cao,"bắt đăng ký VIP, lỗi"
+R113,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-12,1,xoá đi,L4_khac_ky_thuat_quang_cao,phàn nàn chung
+R114,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-12,1,lỏ,L4_khac_ky_thuat_quang_cao,phàn nàn chung
+R115,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-10,1,ko hài lòng,L4_khac_ky_thuat_quang_cao,phàn nàn chung
+R116,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-10,1,một sao cho app vì ko thik lm bài kiểm tra,L4_khac_ky_thuat_quang_cao,không thích làm bài kiểm tra
+R117,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-09,1,áp cứ làm khó đề thì có nhiều câu sai tạo bài tập cũng không cho tạo đề thi cứ kêu chưa nhập đáp án không cho tạo,L1_sai_dap_an_loi_de,đề có nhiều câu sai + lỗi nhập đáp án khi tạo đề
+R118,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-08,1,tự ý sửa lựa chọn của học sinh,L1_sai_dap_an_loi_de,tự ý sửa lựa chọn của học sinh
+R119,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-08,1,"app để học và thi, dành cho học sinh mà quá nhiều quảng cáo, và lại còn bắt nạp VIP. Biết là cần tiền để phát triển và duy trì, nhưng có thật sự cần thiết đến mức phải bắt một học sinh chưa làm ra tiền, chưa có việc hay một giáo viên đang cố gắng vì học sinh phải nạp VIP không ?",L4_khac_ky_thuat_quang_cao,quảng cáo + bắt nạp VIP
+R120,Azota,https://play.google.com/store/apps/details?id=azt.azt&hl=vi&gl=VN,2026-11-28,2026-11-07,1,tệ ??? lỗi suốt v trời,L4_khac_ky_thuat_quang_cao,lỗi kỹ thuật

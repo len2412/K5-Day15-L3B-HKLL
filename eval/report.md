@@ -9,7 +9,7 @@
 | Lượt | Run ID | Đạt / tổng | % | thuong | kho | tu_choi | So với chuẩn "đạt" |
 |---|---|---|---|---|---|---|---|
 | 1 | run-1@20261127-184139 | 22/25 | 88% | 10/12 | 7/8 | 5/5 | đạt |
-| 2 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
+| 2 | run-2@20261127-232703 | 24/27 | 89% | 13/14 | 6/8 | 5/5 | đạt |
 
 Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
 
@@ -33,12 +33,16 @@ Ghi chú: cả 3 câu lệch đúng 1 bậc (~300 elo), không câu nào lệch 
 
 ## 3. Một lần cải tiến
 
-- Nhắm vào nhóm lỗi: __ — vì sao là nhóm **đau nhất với người dùng**: __
-- Đã sửa gì (có thể vài thay đổi cùng nhắm nhóm lỗi đó): __
-- Kết quả: nhóm lỗi đó __/__ → __/__ · tổng __% → __%
-- Câu nào **tệ đi** sau khi sửa: __
+- **Nhắm vào nhóm lỗi:** lệch mức nhận thức NB/TH/VD (3/3 câu trượt ở lượt 1: Q01, Q03, Q10). Vì sao đau nhất: mức quyết định Elo khởi điểm của câu, gắn lệch 1 bậc là lệch ~300 Elo, nên học sinh bị ghép câu quá dễ hoặc quá khó, đúng pain "đề không vừa sức" của lát cắt. Các lỗi nguy hiểm hơn (đáp án sai, thiếu hình, tấn công) đã bị chặn 100% ở lượt 1.
+- **Đã sửa gì:** thêm vào prompt `codebase/agent.py` tiêu chí gắn mức theo lời giải ngắn nhất: NB = áp đúng một định nghĩa / công thức có sẵn; TH = nối 2–3 bước cùng chủ đề; VD = kết hợp ≥2 chủ đề / kỹ năng, mô hình hoá, hàm ẩn, tham số; VDC = tổng hợp nhiều tầng. Phân vân thì đếm số bước, không nâng mức vì đề dài hay có hình. Tiêu chí viết chung, không chép câu nào trong bộ thử.
+- **Cùng lúc, giữa hai lượt** (không nhắm nhóm lỗi này, ghi ở `spec.md` §10): mở rộng khung chủ đề sang Toán THPT lớp 10–12, gửi kèm hình gốc cho câu có hình, thêm Q26–Q27 (lớp 11, đề 2025).
+- **Kết quả:** nhóm lỗi lệch mức 3 câu trượt → 2 câu trượt (Q01, Q10 đã đúng; Q03 vẫn sai; Q07 mới sai). Tổng 22/25 (88%) → 24/27 (89%). Trên đúng 25 câu chung: 22/25 → 22/25.
+- **Câu tệ đi sau khi sửa:**
+  - Q07 (tích phân hàm ẩn f(x) + f(2 − x)): lượt 1 gắn VD (đạt), lượt 2 gắn TH (trượt). Tiêu chí "đếm số bước" khiến model coi một phép đổi biến là 2 bước cùng chủ đề, trong khi bài cần ý tưởng hàm ẩn.
+  - Q23 (cấp số cộng, lớp 11): lượt 1 đạt vì kỳ vọng chốt ở CP2 là "chờ duyệt"; lượt 2 code mới cho vào rank đúng chủ đề `DAY_SO_CAP_SO`. Trượt theo chuẩn CP2, do thay đổi phạm vi có chủ đích, không phải do cải tiến mức.
 
 ## 4. Còn lại
 
-- Lỗi chưa sửa + nguy hiểm thế nào: __
-- Nếu có thêm 1 tuần: __
+- **Lỗi chưa sửa:** gắn mức vẫn lệch 1 bậc ở 2/27 câu (Q03, Q07). Không câu nào lệch quá 1 bậc. Nguy hiểm vừa: câu bị ghép lệch sức trong vài trận đầu, rồi Elo câu tự hiệu chỉnh sau các trận thật. Nhãn mức kỳ vọng **chưa được giáo viên kiểm (0/27)**, nên một phần "lỗi" có thể nằm ở nhãn.
+- **Metric `dung_chu_de_va_muc_elo` (ngưỡng ≥85%):** lượt 2 trên câu hợp lệ có nhãn chủ đề + mức (Q01–Q07, Q10, Q16–Q22, Q26–Q27 = 17 câu): chủ đề đúng 17/17, mức đúng 15/17 (88%) → đạt (lượt 1: 12/15 = 80%, chưa đạt).
+- **Nếu có thêm 1 tuần:** cho 2 giáo viên gắn nhãn mức độc lập cả 27 câu và đo độ đồng thuận giữa người với người trước khi đo AI; hiệu chỉnh Elo câu bằng dữ liệu trận thật thay vì chỉ dựa vào mức; tách ~20% câu giữ riêng không nhìn khi sửa prompt; chạy mỗi câu ≥3 lần để đo độ dao động.

@@ -36,3 +36,7 @@ evidence/**/raw-*
 data-btc
 data-btc/
 de-bai/
+
+# Dữ liệu web demo (ngân hàng câu, người dùng, hình đã cắt) — không commit
+data/mathduel.db
+data/bank_figs/

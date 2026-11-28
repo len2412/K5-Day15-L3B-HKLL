@@ -42,3 +42,22 @@ Kết quả thử 27/11 (Haiku 5.5): cả hai file đều tách đủ 7/7 câu �
 - Hình hiện ngay trên thẻ câu. Nút **Tải ngân hàng câu (ngan-hang-cau.json)** xuất mọi câu kèm phương án, đáp án, hình PNG (base64), chủ đề, mức, Elo và trạng thái duyệt, để phần đề PvP dùng lại.
 - Cài: `python -m pip install pymupdf`. Thử với đề rèn kỹ năng Toán 12 THPT Ngô Sĩ Liên: cắt đúng 7/7 hình (đồ thị, hình không gian, sơ đồ ngôi nhà Oxyz có đủ nhãn toạ độ).
 - Giới hạn: đề 2 cột hoặc hình đặt lệch sang câu khác có thể bị cắt sai; giáo viên cần xem hình khi duyệt.
+
+## Web đầy đủ (cập nhật 28/11 00:30)
+
+Chạy `python codebase/web.py` → http://localhost:8000. Đăng nhập bằng tên đăng nhập + mật khẩu (băm PBKDF2-SHA256, phiên token 7 ngày, mỗi tab trình duyệt một phiên). Học sinh tự đăng ký được; tài khoản demo (2 giáo viên, 7 học sinh ở nhiều mức Elo): `docs/demo-accounts.md`, tạo lại bằng `python codebase/seed_demo.py --reset`. Dữ liệu lưu ở `data/mathduel.db` và `data/bank_figs/` (không commit; xoá 2 thứ này để làm lại từ đầu).
+
+**Giáo viên**
+- *Nạp đề:* kéo thả PDF/DOCX như trên. Câu `approved_for_rank` vào ngân hàng xếp hạng ngay; câu bị gắn cờ vào *Duyệt câu*; câu trùng nội dung với câu đã có thì bỏ qua.
+- *Duyệt câu:* chỉ câu AI không chắc, độ tin cậy thấp nhất lên trước; xem hình, lý do, đáp án AI tự giải; sửa chủ đề / mức / đáp án rồi *Duyệt vào xếp hạng* hoặc *Loại*.
+- *Ngân hàng câu:* số câu theo chủ đề, Elo AI gắn → Elo hiện tại (tự hiệu chỉnh theo kết quả làm bài), lượt làm, % đúng.
+
+**Học sinh**
+- *Test xếp hạng:* 10 câu thích ứng (đúng → câu sau khó hơn), bắt đầu Elo 1000, K giảm 160 → 40 → Elo ban đầu + Elo theo chủ đề. Chưa làm test thì không vào PvP.
+- *PvP:* "Tìm đối thủ xếp hạng" chỉ ghép người lệch tối đa ±100 Elo; sau 30 giây không có ai thì tự ghép với máy cùng Elo (máy trả lời theo xác suất Elo, giao diện ghi rõ là máy).
+- *Tự luyện tập:* 10 câu quanh Elo của học sinh, hoặc theo chủ đề / chủ đề yếu nhất (chủ đề ít câu thì bù câu gần Elo), 15 phút, chấm điểm như đề 2025 quy ra thang 10, xem lại đáp án từng câu và chủ đề nên luyện thêm. Không đổi Elo người chơi; Elo câu cập nhật nhẹ (K 8). 6 câu (3 trắc nghiệm · 2 đúng/sai · 1 trả lời ngắn) chọn quanh Elo trung bình hai người, 8 phút. Điểm như đề 2025 (0,25 · 0,1/0,25/0,5/1 · 0,5); bằng điểm thì ai nộp nhanh hơn thắng. Sau trận: Elo người (K 64 trong 15 trận đầu, sau đó 20), Elo theo chủ đề, Elo câu (K 16); câu trả lời < 3 giây bị đánh dấu.
+- *Bảng xếp hạng.*
+
+**Kịch bản demo 2 phút:** (1) Giáo viên nạp `de-mau.pdf` → 6 câu vào xếp hạng, câu 5 sai đáp án vào *Duyệt câu* → sửa đáp án thành A → Duyệt. (2) Mở tab ẩn danh, đăng nhập học sinh, làm test xếp hạng → có Elo + Elo theo chủ đề. (3) "Tìm đối thủ xếp hạng" một mình → sau 30 giây ghép với máy → câu có hình hiện đúng hình → kết quả, Elo thay đổi. (3b) "Tự luyện tập" 10 câu / 15 phút → điểm thang 10 + chủ đề nên luyện. (4) Tab thứ ba, học sinh khác → "Tìm đối thủ" ở cả hai tab → trận người–người.
+
+Giới hạn: bản chạy trên máy, chưa có HTTPS hay khôi phục mật khẩu; trận lưu trong bộ nhớ (tắt server là mất trận đang chơi, Elo đã lưu vẫn còn); ngân hàng nhỏ thì câu trong trận có thể lặp lại.
